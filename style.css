@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0f1115;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.clock {
+  position: relative;
+  width: min(86vw, 420px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  background: #1b1f27;
+}
+
+.dial-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Lancette: partono dal centro verso l'alto (0° = ore 12) */
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(0deg);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hour-hand {
+  width: 10px;
+  height: 26%;
+  background: #ffffff;
+  z-index: 2;
+}
+
+.minute-hand {
+  width: 7px;
+  height: 38%;
+  background: #f1f5f9;
+  z-index: 3;
+}
+
+.second-hand {
+  width: 3px;
+  height: 44%;
+  background: #ef4444;
+  z-index: 4;
+}
+
+.center-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 3px solid #ffffff;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
