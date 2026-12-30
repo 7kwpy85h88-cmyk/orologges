@@ -3,23 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orologio Amico</title>
+    <title>Orologio Amico - Orologges Edition</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="page">
-      <div class="clock" aria-label="Orologio con quadrante personalizzato">
-        <img
-          src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg"
-          alt="Faccia del mio amico come quadrante dell'orologio"
-          class="dial-photo"
-        />
-
-        <div class="hand hour-hand" aria-hidden="true"></div>
-        <div class="hand minute-hand" aria-hidden="true"></div>
-        <div class="hand second-hand" aria-hidden="true"></div>
-        <div class="center-cap" aria-hidden="true"></div>
+      <div class="controls">
+        <button id="audio-btn" type="button">🔊 Attiva Audio</button>
+        <button id="test-btn" type="button">⚡ Test Orologges</button>
       </div>
+
+      <div class="clock-wrapper">
+        <div class="shockwave" aria-hidden="true"></div>
+        <div class="clock" aria-label="Orologio con quadrante personalizzato">
+          <img
+            src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg"
+            alt="Faccia del mio amico come quadrante dell'orologio"
+            class="dial-photo"
+          />
+
+          <div class="hand hour-hand" aria-hidden="true"></div>
+          <div class="hand minute-hand" aria-hidden="true"></div>
+          <div class="hand second-hand" aria-hidden="true"></div>
+          <div class="center-cap" aria-hidden="true"></div>
+        </div>
+
+        <div class="orologges-banner" aria-hidden="true">OROLOGGES!</div>
+      </div>
+
+      <div id="confetti-container" aria-hidden="true"></div>
     </main>
 
     <script src="script.js"></script>
