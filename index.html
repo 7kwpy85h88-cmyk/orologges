@@ -271,4 +271,116 @@ viewer.onkeydown = e => {
 };
 </script>
 </body>
+  <style>
+.clock-wrapper{--size:calc(min(80vw,400px,52svh) * var(--scala,1))}
+.face .dial-photo{filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
+.second-hand{background:var(--lancetta,var(--oro))}
+.center-cap{background:var(--lancetta,var(--oro))}
+.nums{position:absolute;inset:0;z-index:1;font:700 calc(var(--size) * .065) Manrope,sans-serif;text-shadow:0 1px 6px #000}
+.nums span{position:absolute;transform:translate(-50%,-50%)}
+
+[data-stile=tech]{--oro:#00e5ff}
+[data-stile=tech] .hero{background:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px) 0 0/32px 32px,#020a10}
+[data-stile=tech] .clock{background:#06151f;border-radius:22%;box-shadow:0 0 40px #00e5ff88,inset 0 0 0 2px #00e5ff}
+[data-stile=tech] .nums{font-family:monospace;color:#00e5ff}
+[data-stile=minimal]{--oro:#ff4d2e}
+[data-stile=minimal] .hero{background:#e9e7e2;color:#111}
+[data-stile=minimal] .clock{background:#fff;box-shadow:0 30px 60px #0003}
+[data-stile=minimal] .controls button,[data-stile=minimal] .down{color:#111;border-color:#1116}
+[data-stile=neon]{--oro:#ff2bd6}
+[data-stile=neon] .hero{background:#0b0014}
+[data-stile=neon] .clock{background:#ff2bd6;box-shadow:0 0 25px #ff2bd6,0 0 80px #7a00ff}
+[data-stile=vintage]{--oro:#b87333}
+[data-stile=vintage] .hero{background:radial-gradient(#6b4a2f,#21140b)}
+[data-stile=vintage] .clock{background:conic-gradient(#8a5a2b,#e0b070,#6d421d,#d29c5c,#8a5a2b)}
+[data-stile=vintage] .dial-photo{filter:sepia(.7) brightness(var(--luce,1))}
+[data-stile=sport]{--oro:#ffd000}
+[data-stile=sport] .hero{background:repeating-linear-gradient(135deg,#111 0 18px,#181818 18px 36px)}
+[data-stile=sport] .clock{background:conic-gradient(#e10600 0 25%,#111 0 50%,#e10600 0 75%,#111 0)}
+[data-stile=rosa]{--oro:#e8a598}
+[data-stile=rosa] .hero{background:radial-gradient(#5a2a3c,#1a0a12)}
+[data-stile=rosa] .clock{background:conic-gradient(#ffe0d8,#b76e79,#ffd1c7,#a85f6a,#ffe0d8)}
+[data-stile=galassia]{--oro:#b69cff}
+[data-stile=galassia] .hero{background:radial-gradient(1px 1px at 20px 30px,#fff,transparent) 0 0/90px 110px,radial-gradient(circle,#35206e,#05031a 70%)}
+[data-stile=galassia] .clock{background:conic-gradient(#3b1d8f,#00c2ff,#ff5fd2,#3b1d8f)}
+
+#apri{position:fixed;top:14px;right:14px;z-index:40;background:#0a1f44}
+#menu{color:#fff;background:#111827;border:1px solid #fff3;border-radius:18px;padding:20px;width:min(92vw,420px);max-height:85svh;overflow:auto;text-align:left}
+#menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
+#menu select{font:inherit;padding:6px;border-radius:8px}
+#menu button{margin:6px 4px 0 0;color:#fff}
+#in-quadrante{display:block;margin:0 auto 12px}
+</style>
+
+<button id="apri" type="button">🎨 Personalizza</button>
+<dialog id="menu">
+  <h2>Personalizza</h2>
+  <label>Stile<select data-k="stile">
+    <option value="elegante">Elegante</option><option value="tech">Tech</option>
+    <option value="minimal">Minimal</option><option value="neon">Neon</option>
+    <option value="vintage">Vintage</option><option value="sport">Sportivo</option>
+    <option value="rosa">Oro rosa</option><option value="galassia">Galassia</option>
+  </select></label>
+  <label>Numeri<select data-k="numeri">
+    <option value="no">Nessuno</option><option value="arabi">Arabi</option><option value="romani">Romani</option>
+  </select></label>
+  <label>Lancetta secondi<select data-k="moto">
+    <option value="fluida">Fluida</option><option value="scatti">A scatti</option><option value="nascosta">Nascosta</option>
+  </select></label>
+  <label>Colore secondi<input type="color" data-k="lancetta"></label>
+  <label>Grandezza<input type="range" data-k="scala" min="0.7" max="1.1" step="0.05"></label>
+  <label>Luminosità foto<input type="range" data-k="luce" min="0.5" max="1.4" step="0.05"></label>
+  <label>Colore foto<input type="range" data-k="colore" min="0" max="2" step="0.1"></label>
+  <button type="button" id="reset">↺ Ripristina tutto</button>
+  <button type="button" id="chiudi">Chiudi</button>
+</dialog>
+
+<script>
+(() => {
+  const dial = $(".dial-photo"), originale = dial.getAttribute("src"), menu = $("#menu");
+  const base = { stile:"elegante", numeri:"no", moto:"fluida", lancetta:"", scala:"1", luce:"1", colore:"1", foto:originale };
+  let conf = { ...base };
+  try { conf = { ...base, ...JSON.parse(localStorage.getItem("orologges")) }; } catch (e) {}
+
+  const nums = document.createElement("div");
+  nums.className = "nums";
+  $(".face").append(nums);
+
+  function applica() {
+    document.body.dataset.stile = conf.stile;
+    dial.src = conf.foto;
+    ["scala", "luce", "colore"].forEach(k => document.body.style.setProperty("--" + k, conf[k]));
+    if (conf.lancetta) document.body.style.setProperty("--lancetta", conf.lancetta);
+    else document.body.style.removeProperty("--lancetta");
+    secondHand.style.display = conf.moto === "nascosta" ? "none" : "";
+    const romani = ["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+    nums.innerHTML = conf.numeri === "no" ? "" : romani.map((r, i) => {
+      const a = i * Math.PI / 6;
+      return `<span style="left:${50 + 39 * Math.sin(a)}%;top:${50 - 39 * Math.cos(a)}%">${conf.numeri === "romani" ? r : i || 12}</span>`;
+    }).join("");
+    menu.querySelectorAll("[data-k]").forEach(el => el.value = conf[el.dataset.k] || "#d9b56a");
+    try { localStorage.setItem("orologges", JSON.stringify(conf)); } catch (e) {}
+  }
+
+  menu.oninput = e => { conf[e.target.dataset.k] = e.target.value; applica(); };
+  $("#apri").onclick = () => menu.showModal();
+  $("#chiudi").onclick = () => menu.close();
+  menu.addEventListener("wheel", e => e.stopPropagation());
+  $("#reset").onclick = () => { conf = { ...base }; applica(); menu.close(); glide(0); };
+
+  const scegli = document.createElement("button");
+  scegli.id = "in-quadrante";
+  scegli.type = "button";
+  scegli.textContent = "🕒 Metti nel quadrante";
+  big.after(scegli);
+  scegli.onclick = () => { conf.foto = FOTO[current]; applica(); viewer.close(); glide(0); };
+
+  (function scatti() {
+    if (conf.moto === "scatti")
+      secondHand.style.transform = `translateX(-50%) rotate(${new Date().getSeconds() * 6}deg)`;
+    requestAnimationFrame(scatti);
+  })();
+  applica();
+})();
+</script>
 </html>
