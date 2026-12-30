@@ -4,177 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orologio Amico - Orologges</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html:has(dialog[open]){overflow:hidden}
-body{--carta:#dedad1;--ink:#1c1b17;--acc:#a8321c;--m1:#f7f5ef;--m2:#77746c;--riga:color-mix(in srgb,var(--ink) 20%,transparent);--ease:cubic-bezier(.2,.7,.1,1);
-  background:var(--carta);color:var(--ink);font:400 1rem/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden;transition:background .7s,color .7s}
-body[data-stile=tech]{--carta:#121513;--ink:#dce3dc;--acc:#8fbf3f;--m1:#69746b;--m2:#171b18}
-body[data-stile=minimal]{--carta:#efeeea;--ink:#232321;--acc:#232321;--m1:#ffffff;--m2:#cfcdc6}
-body[data-stile=neon]{--carta:#151316;--ink:#ece6ea;--acc:#e8467c;--m1:#ff8fb4;--m2:#4a1830}
-body[data-stile=vintage]{--carta:#cbbb9c;--ink:#2e2115;--acc:#7c3416;--m1:#d9b57c;--m2:#5a3d24}
-body[data-stile=sport]{--carta:#1d1e1f;--ink:#eeeae0;--acc:#e8b21a;--m1:#565759;--m2:#0c0c0d}
-body[data-stile=rosa]{--carta:#e6d5ce;--ink:#35211f;--acc:#9d4f45;--m1:#f6d5c8;--m2:#9c6257}
-body[data-stile=galassia]{--carta:#121829;--ink:#e1e2e8;--acc:#c6a866;--m1:#7d8ab5;--m2:#1b2240}
-button,select,input{font:inherit;color:inherit;accent-color:var(--acc)}
+body{--carta:#0f0e0c;--ink:#ece6da;--acc:#d8663f;--m1:#f3ead8;--m2:#5d5243;--glow:#d8a15f30;--e:cubic-bezier(.16,1,.3,1);
+  background:radial-gradient(90vmax 70vmax at 75% 10%,var(--glow),transparent 70%) fixed,var(--carta);color:var(--ink);font:400 1rem/1.5 Archivo,system-ui,sans-serif;overflow-x:hidden}
+body[data-stile=tech]{--carta:#07100f;--ink:#d5f2e8;--acc:#5ff0b0;--m1:#4b5c58;--m2:#0b1413;--glow:#2affb52b}
+body[data-stile=minimal]{--carta:#e9e8e3;--ink:#171716;--acc:#171716;--m1:#fff;--m2:#b9b7b0;--glow:#fff}
+body[data-stile=neon]{--carta:#0c0710;--ink:#fbeaf5;--acc:#ff3d8b;--m1:#ff9cc4;--m2:#33102f;--glow:#ff2d8a55}
+body[data-stile=vintage]{--carta:#c5b08b;--ink:#2b1d10;--acc:#7a2e12;--m1:#efd29a;--m2:#62431f;--glow:#fff1c988}
+body[data-stile=sport]{--carta:#e3b21c;--ink:#111110;--acc:#b31f12;--m1:#777a7d;--m2:#0c0c0d;--glow:#ffe77a}
+body[data-stile=rosa]{--carta:#e7d0c8;--ink:#3b211e;--acc:#a44b43;--m1:#ffe3d8;--m2:#9b5d50;--glow:#fff3ec}
+body[data-stile=galassia]{--carta:#090c1c;--ink:#e5e6f5;--acc:#d8bd78;--m1:#a9b8ee;--m2:#171d40;--glow:#6b4dff48}
+body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input{font:inherit;color:inherit;accent-color:var(--acc)}
 button{background:none;border:0;cursor:pointer}
-:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
-.link{display:flex;justify-content:space-between;gap:24px;width:100%;padding:13px 0;text-align:left;border-bottom:1px solid var(--riga);transition:border-color .5s,color .4s}
-.link::after{content:"+";color:var(--acc);transition:transform .5s var(--ease)}
-.link:hover{border-color:var(--ink)}.link:hover::after{transform:rotate(90deg)}
-.link.active{color:var(--acc)}.link.active::after{content:"●"}
+:focus-visible{outline:1px solid var(--acc);outline-offset:5px}
 
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:32px;padding:max(20px,env(safe-area-inset-top)) 24px 28px}
-h1{font:400 clamp(4.4rem,22vw,15rem)/.82 "Bodoni Moda",serif;letter-spacing:-.055em;margin-top:40px;pointer-events:none}
-h1 span{display:block}h1 span+span{font-style:italic;padding-left:.6em}
-.wrap{--size:calc(min(74vw,46svh)*var(--scala,1));position:relative;justify-self:end;width:var(--size);aspect-ratio:1;margin:-6vw 4px 0 0;z-index:2}
-.clock{position:absolute;inset:0;border-radius:50%;padding:5.5%;background:conic-gradient(from 20deg,var(--m1),var(--m2),var(--m1),var(--m2),var(--m1),var(--m2),var(--m1));box-shadow:0 0 0 1px var(--riga),0 0 0 9px var(--carta),0 0 0 10px var(--riga),0 18px 30px -18px #0008}
-.face{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid #151513;background:#151513}
-[data-stile=tech] .clock{border-radius:24%}[data-stile=tech] .face{border-radius:20%}
-.dial-photo,.face svg{position:absolute;inset:0;width:100%;height:100%}
-.dial-photo{object-fit:cover;filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
-[data-stile=vintage] .dial-photo{filter:sepia(.6) brightness(var(--luce,1)) saturate(var(--colore,1))}
-.face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,#ffffff2e,#fff0 38%,#fff0 80%,#ffffff12);box-shadow:inset 0 0 22px #0009}
-#tacche line{stroke:#f4f1e8;stroke-width:.6;opacity:.75}#tacche line.ora{stroke-width:2.2;opacity:1}
-#numeri text{fill:#f4f1e8;font:500 14px "Bodoni Moda",serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#0008;stroke-width:2px}
-.lancette{filter:drop-shadow(0 1.5px 1.5px #0009)}
-.lancette .chiara{fill:#f4f1e8;stroke:#22211d;stroke-width:.5}
-#s,.perno{fill:var(--lancetta,var(--acc))}#s line{stroke:var(--lancetta,var(--acc))}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:22px 6vw 34px;isolation:isolate}
+h1{font:400 clamp(4rem,19vw,15rem)/.8 "Bodoni Moda",serif;letter-spacing:-.065em;animation:fuoco 1.6s var(--e) both}
+h1 i{display:block;padding-left:.75em}
+.nastro{position:absolute;left:0;top:40%;z-index:-1;font:800 26vw/.9 Archivo,sans-serif;font-stretch:62%;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
+.nastro span{display:block}
+.wrap{--size:calc(min(76vw,48svh)*var(--scala,1));width:var(--size);aspect-ratio:1;align-self:flex-end;position:relative;perspective:900px;margin:-3vw 0 30px;animation:fuoco 1.8s .15s var(--e) both}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.clock{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;background:conic-gradient(from 30deg,var(--m1),var(--m2),var(--m1),var(--m2),var(--m1),var(--m2),var(--m1));box-shadow:0 2px 0 var(--m2),0 5px 0 var(--m2),0 8px 0 var(--m2),0 11px 0 #0008,0 40px 45px -15px #000a,0 0 70px var(--glow)}
+.clock::before{content:"";position:absolute;inset:3%;border-radius:inherit;background:repeating-conic-gradient(var(--carta) 0 .5deg,transparent .5deg 2deg);-webkit-mask:radial-gradient(closest-side,transparent 91%,#000 92%);mask:radial-gradient(closest-side,transparent 91%,#000 92%)}
+.face{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:#111;border:4px solid #11110f;transform:translateZ(14px);box-shadow:0 0 0 1px var(--m1)}
+[data-stile=tech] .clock{border-radius:26%}[data-stile=tech] .face{border-radius:22%}
+[data-stile=neon] .face{box-shadow:0 0 0 2px var(--acc),0 0 35px var(--acc)}
+.dial,.face svg{position:absolute;inset:0;width:100%;height:100%}
+.dial{object-fit:cover;filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
+[data-stile=vintage] .dial{filter:sepia(.65) brightness(var(--luce,1)) saturate(var(--colore,1))}
+.vetro{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#fff6,#fff1 22%,transparent 45%);box-shadow:inset 0 0 28px #000b,inset 0 2px 1px #fff7}
+#tacche line{stroke:#fff;stroke-width:.4;opacity:.7}#tacche .o{stroke-width:2.4;opacity:1}
+#numeri text{fill:#fff;font:500 14px "Bodoni Moda",serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#0009;stroke-width:2px}
+.lancette{filter:drop-shadow(1px 3px 2px #000a)}
+.chiara{fill:#f7f3e8;stroke:#222;stroke-width:.5}
+.tinta{fill:var(--lancetta,var(--acc));stroke:var(--lancetta,var(--acc))}
+.comandi{display:flex;flex-wrap:wrap;gap:6px 26px;animation:fuoco 1.6s .3s var(--e) both}
+.voce{padding:10px 0;border-bottom:1px solid;transition:letter-spacing .6s var(--e),color .3s}
+.voce:hover{letter-spacing:.06em;color:var(--acc)}.voce.active{color:var(--acc)}
+#stato{position:absolute;bottom:8px;left:6vw;color:var(--acc);font:italic 1rem "Bodoni Moda",serif}
+@keyframes fuoco{from{opacity:0;filter:blur(18px);transform:translate(-4vw,50px)}}
 
-.piede{width:min(100%,300px)}
-#stato{min-height:1.7em;color:var(--acc);font:italic 1.1rem "Bodoni Moda",serif}
-.onda{position:absolute;inset:0;border-radius:50%;border:1px solid var(--acc);opacity:0;pointer-events:none}
-.alone{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(closest-side,var(--acc) 40%,transparent);opacity:0;z-index:-1;pointer-events:none;transition:opacity .9s}
-.scheggia{position:absolute;left:50%;top:50%;width:1px;height:18px;background:var(--acc);pointer-events:none}
-.banner{position:absolute;left:50%;top:50%;z-index:3;font:italic 400 clamp(2.8rem,12vw,6.5rem)/1.15 "Bodoni Moda",serif;background:var(--carta);border-block:1px solid var(--ink);padding:0 .3em;opacity:0;transform:translate(-50%,-20%);white-space:nowrap;pointer-events:none;transition:opacity .6s,transform .9s var(--ease)}
-.festa .banner{opacity:1;transform:translate(-50%,-50%)}
-.festa .alone{opacity:.3}
-.festa .onda{animation:onda 1.9s var(--ease)}
-.festa .onda:nth-of-type(2){animation-delay:.22s}.festa .onda:nth-of-type(3){animation-delay:.44s}
-.festa .clock{animation:respiro 1.4s var(--ease)}
-@keyframes onda{from{opacity:.9}to{opacity:0;transform:scale(1.9)}}
-@keyframes respiro{40%{transform:scale(1.05)}}
+.gallery{max-width:1300px;margin:auto;padding:18vh 5vw 40px}
+h2{font:italic 400 clamp(3.5rem,13vw,10rem)/.9 "Bodoni Moda",serif;letter-spacing:-.05em}
+.gallery>p{margin:20px 0 12vh 40%}
+.flusso{display:flex;flex-direction:column}
+.foto{position:relative;line-height:0;perspective:800px}
+.foto span{display:block;overflow:hidden;opacity:0;filter:blur(16px);transform:translate(var(--da,-8vw),70px);transition:opacity 1.2s var(--e),filter 1.2s var(--e),transform 1.4s var(--e)}
+.foto.visto span{opacity:1;filter:none;transform:none}
+.foto img{width:100%;transform:translate(var(--x,0),var(--y,0)) scale(1.03);transition:transform .8s var(--e)}
+.foto:hover img{transform:translate(var(--x,0),var(--y,0)) scale(1.11)}
+.foto small{position:absolute;bottom:-28px;left:0;font:italic 1rem "Bodoni Moda",serif}
+.foto.scelta small::after{content:" · nel quadrante";color:var(--acc)}
+.foto:nth-child(1){width:82%}
+.foto:nth-child(2){width:54%;align-self:flex-end;margin-top:-9vh;--da:12vw;z-index:2}
+.foto:nth-child(3){width:64%;margin:4vh 0 0 5%;z-index:1}
+.foto:nth-child(4){width:46%;align-self:flex-end;margin-top:-3vh;--da:10vw;z-index:2}
+.foto:nth-child(5){width:100%;margin-top:14vh}
+.foto:nth-child(6){width:58%;margin:-8vh 0 0 30%;z-index:2}
+.gallery>.voce{margin-top:18vh}
 
-.gallery{max-width:1200px;margin:auto;padding:14vh 24px max(40px,env(safe-area-inset-bottom))}
-.testata{border-top:1px solid var(--ink);padding-top:18px;margin-bottom:9vh}
-h2{font:400 clamp(3.2rem,11vw,7.5rem)/.95 "Bodoni Moda",serif;letter-spacing:-.04em}
-.testata p{margin:18px 0 0 auto;max-width:15em}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7vh 14px;align-items:start}
-.tavola{text-align:left}
-.tavola .cornice{display:block;overflow:hidden;padding:6px;border:1px solid var(--riga);transition:border-color .5s}
-.tavola img{display:block;width:100%;transition:transform 1.2s var(--ease)}
-.tavola:hover .cornice{border-color:var(--acc)}.tavola:hover img{transform:scale(1.025)}
-.tavola small{display:flex;justify-content:space-between;padding-top:8px;font:italic .95rem "Bodoni Moda",serif}
-.tavola.scelta small::after{content:"Nel quadrante";color:var(--acc)}
-.tavola:nth-child(1){grid-column:1/10}
-.tavola:nth-child(2){grid-column:6/13;margin-top:-4vh}
-.tavola:nth-child(3){grid-column:1/8}
-.tavola:nth-child(4){grid-column:8/13;margin-top:12vh}
-.tavola:nth-child(5){grid-column:3/13}
-.tavola:nth-child(6){grid-column:1/8}
-#su{margin-top:11vh;max-width:300px}
+#apri{position:fixed;z-index:10;top:max(14px,env(safe-area-inset-top));right:16px;padding:8px 16px;border-radius:30px;border:1px solid #8886;background:color-mix(in srgb,var(--carta) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+dialog{border:0;color:var(--ink)}
+#menu{margin:10px 10px auto auto;width:min(90vw,370px);max-height:calc(100dvh - 20px);overflow:auto;padding:26px;border-radius:14px;background:color-mix(in srgb,var(--carta) 66%,transparent);border:1px solid #8884;backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5)}
+#menu::backdrop{background:#0003}
+#menu[open]{animation:scivola .7s var(--e)}
+@keyframes scivola{from{opacity:0;transform:translateX(60px);filter:blur(10px)}}
+.gruppo{margin:20px 0}.gruppo p{opacity:.65;font-size:.85rem}
+.gruppo button{padding:5px 0;margin-right:14px;border-bottom:1px solid transparent}
+.gruppo button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
+input[type=range]{width:55%}input[type=color]{width:34px;height:34px;border:0;background:none}
+#viewer{width:100%;height:100dvh;max-width:100%;max-height:100dvh;padding:18px;background:color-mix(in srgb,var(--carta) 94%,transparent)}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;animation:entra .6s var(--e)}
+@keyframes entra{from{opacity:0}}
+#viewer img{width:100%;height:100%;object-fit:contain}
+#viewer nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#usa{padding:13px 20px;border-radius:30px;background:var(--ink);color:var(--carta)}
 
-#apri{position:fixed;top:max(14px,env(safe-area-inset-top));right:18px;z-index:5;padding:8px 2px;background:var(--carta);border-bottom:1px solid var(--ink)}
-dialog{color:var(--ink);background:var(--carta);border:0}
-dialog::backdrop{background:#0d0d0bc4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#menu{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(90vw,390px);border-left:1px solid var(--riga);overflow:auto}
-#menu[open]{animation:entra .5s var(--ease)}
-@keyframes entra{from{transform:translateX(100%)}}
-#menu div{padding:max(28px,env(safe-area-inset-top)) 26px 36px}
-#menu h2{font-size:2.5rem;margin-bottom:14px}
-#menu label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid var(--riga)}
-#menu select,#menu input{width:150px;background:var(--carta)}
-#menu select{border:0;padding:6px 0}
-#menu input[type=color]{height:30px;border:1px solid var(--riga);padding:2px}
-#tema{font-size:.85rem;padding:8px 0;text-decoration:underline;display:block;margin-left:auto}
-#viewer{margin:auto;width:min(94vw,820px);max-height:94dvh;border:1px solid var(--riga)}
-#viewer div{padding:12px}
-#viewer img{display:block;margin:auto;max-width:100%;max-height:66dvh}
-#viewer nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 0}
-#viewer nav button{padding:10px 0}#viewer nav button:last-child{justify-self:end}
-#viewer nav button:first-child{justify-self:start}
-#usa{width:100%;padding:13px;background:var(--ink);color:var(--carta)}
-#chiudiFoto{display:block;margin:4px auto 0;padding:10px}
-@media(min-width:800px){
-  .hero{grid-template-columns:1fr auto;padding:40px 6vw}
-  h1{grid-column:1/-1}
-  .wrap{--size:calc(min(40vw,64svh)*var(--scala,1));grid-area:1/2/3/3;align-self:center;margin:8vh 0 0}
-  .piede{grid-area:2/1;align-self:end}
-}
-@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+.lampo,.scia{position:fixed;pointer-events:none;z-index:15;opacity:0}
+.lampo{inset:0;background:radial-gradient(circle,transparent 15%,var(--acc) 90%);mix-blend-mode:hard-light}
+.scia{left:0;top:32%;font:italic 700 38vw/1 "Bodoni Moda",serif;white-space:nowrap;color:var(--ink);text-shadow:0 0 40px var(--acc)}
+.p{position:fixed;z-index:16;width:3px;height:3px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc);pointer-events:none}
+@media(min-width:800px){.wrap{--size:calc(min(42vw,66svh)*var(--scala,1));margin-top:-18vh;margin-right:4vw}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.foto span{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
-<button id="apri" type="button">Personalizza</button>
+<button id="apri">Personalizza</button>
 <header class="hero">
-  <h1><span>Oro</span><span>logges</span></h1>
-  <div class="wrap">
-    <div class="alone"></div><div class="onda"></div><div class="onda"></div><div class="onda"></div>
-    <div class="clock"><div class="face">
-      <img src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg" alt="Quadrante" class="dial-photo">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <g id="tacche"></g><g id="numeri"></g>
-        <g class="lancette">
-          <g id="h"><path class="chiara" d="M97 116L96 92L100 48L104 92L103 116Z"/></g>
-          <g id="m"><path class="chiara" d="M98 120L97.3 92L100 15L102.7 92L102 120Z"/></g>
-          <g id="s"><line x1="100" y1="124" x2="100" y2="10" stroke-width="1"/><circle cx="100" cy="120" r="4.5"/></g>
-          <circle class="perno" cx="100" cy="100" r="5"/><circle cx="100" cy="100" r="1.6" fill="#f4f1e8"/>
-        </g>
-      </svg>
-    </div></div>
-    <div class="banner" aria-hidden="true">Orologges!</div>
+  <h1>Oro<i>logges</i></h1>
+  <div class="nastro" aria-hidden="true"><span>Orologges Orologges Orologges</span><span>Il tempo di un amico, il tempo</span></div>
+  <div class="wrap"><div class="tilt"><div class="clock"><div class="face">
+    <img src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg" alt="Quadrante" class="dial">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <g id="tacche"></g><g id="numeri"></g>
+      <g class="lancette">
+        <g id="h"><path class="chiara" d="M96 122L97 104L94 80L100 46L106 80L103 104L104 122Z"/></g>
+        <g id="m"><path class="chiara" d="M97 128L98.5 104L96.8 84L100 13L103.2 84L101.5 104L103 128Z"/></g>
+        <g id="s" class="tinta"><path stroke-width="1" d="M100 130V8"/><circle cx="100" cy="124" r="6"/><circle cx="100" cy="30" r="3"/></g>
+        <circle class="tinta" cx="100" cy="100" r="6"/><circle class="chiara" cx="100" cy="100" r="2"/>
+      </g>
+    </svg>
+    <div class="vetro"></div>
+  </div></div></div></div>
+  <div class="comandi">
+    <button class="voce" id="audio">Attiva audio</button>
+    <button class="voce" id="test">Test Orologges</button>
+    <button class="voce" id="giu">Vai alla galleria</button>
   </div>
-  <div class="piede">
-    <div id="stato" role="status"></div>
-    <button class="link" id="audio" type="button">Attiva audio</button>
-    <button class="link" id="test" type="button">Test Orologges</button>
-    <button class="link" id="giu" type="button">Vai alla galleria</button>
-  </div>
+  <div id="stato" role="status"></div>
 </header>
-
 <main class="gallery">
-  <div class="testata"><h2>La galleria</h2><p>Tocca una foto per ingrandirla o metterla nel quadrante.</p></div>
-  <div class="grid"></div>
-  <button class="link" id="su" type="button">Torna all’orologio</button>
+  <h2>La galleria</h2>
+  <p>Tocca una foto per ingrandirla o metterla nel quadrante.</p>
+  <div class="flusso"></div>
+  <button class="voce" id="su">Torna all’orologio</button>
 </main>
+<div class="lampo"></div><div class="scia" aria-hidden="true">Orologges! Orologges!</div>
 
-<dialog id="viewer" aria-label="Foto ingrandita"><div>
+<dialog id="viewer" aria-label="Foto">
+  <nav><span id="conta"></span><button id="chiudiFoto">Chiudi</button></nav>
   <img alt="">
-  <nav><button type="button" data-passo="-1">Precedente</button><span id="conta"></span><button type="button" data-passo="1">Successiva</button></nav>
-  <button id="usa" type="button">Metti nel quadrante</button>
-  <button id="chiudiFoto" type="button">Chiudi</button>
-</div></dialog>
+  <nav><button data-passo="-1">Prec.</button><button id="usa">Metti nel quadrante</button><button data-passo="1">Succ.</button></nav>
+</dialog>
 
-<dialog id="menu" aria-label="Personalizza"><div>
-  <h2>Su misura</h2>
-  <label>Stile<select data-k="stile"><option value="elegante">Elegante</option><option value="tech">Tech</option><option value="minimal">Minimal</option><option value="neon">Neon</option><option value="vintage">Vintage</option><option value="sport">Sportivo</option><option value="rosa">Oro rosa</option><option value="galassia">Galassia</option></select></label>
-  <label>Numeri<select data-k="numeri"><option value="no">Nessuno</option><option value="arabi">Arabi</option><option value="romani">Romani</option></select></label>
-  <label>Secondi<select data-k="moto"><option value="fluida">Fluidi</option><option value="scatti">A scatti</option><option value="nascosta">Nascosti</option></select></label>
+<dialog id="menu" aria-label="Personalizza">
+  <nav style="display:flex;justify-content:space-between"><b>Su misura</b><button id="chiudi">Chiudi</button></nav>
+  <div id="gruppi"></div>
   <label>Colore secondi<input type="color" data-k="lancetta"></label>
-  <button id="tema" type="button">Usa il colore dello stile</button>
+  <button id="tema">Usa il colore dello stile</button>
   <label>Grandezza<input type="range" data-k="scala" min=".7" max="1.1" step=".05"></label>
   <label>Luminosità<input type="range" data-k="luce" min=".5" max="1.4" step=".05"></label>
   <label>Colore foto<input type="range" data-k="colore" min="0" max="2" step=".1"></label>
-  <button class="link" id="reset" type="button">Ripristina tutto</button>
-  <button class="link" id="chiudi" type="button">Chiudi</button>
-</div></dialog>
+  <button class="voce" id="reset">Ripristina tutto</button>
+</dialog>
 
 <script>
 const FOTO = ["c6fe029c-4ab7-45a1-9194-233a9405a423.jpeg","c8945c75-6b3a-4d46-a143-625eb87403d7.jpeg","IMG_0147.jpeg","IMG_0316.jpeg","IMG_2645.jpeg","IMG_2744.jpeg"];
-
-const $ = s => document.querySelector(s);
-const wrap = $(".wrap"), dial = $(".dial-photo"), menu = $("#menu"), viewer = $("#viewer"), stato = $("#stato");
+const $ = s => document.querySelector(s), tutti = s => document.querySelectorAll(s);
+const dial = $(".dial"), menu = $("#menu"), viewer = $("#viewer"), stato = $("#stato"), wrap = $(".wrap");
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 const base = {stile:"elegante",numeri:"no",moto:"fluida",lancetta:"",scala:"1",luce:"1",colore:"1",foto:dial.getAttribute("src")};
 let conf = {...base};
 try { conf = {...base, ...JSON.parse(localStorage.getItem("orologges"))}; } catch (e) {}
 if (![base.foto, ...FOTO].includes(conf.foto)) conf.foto = base.foto;
 
-const punto = (i, tot, r) => [100 + r*Math.sin(i/tot*2*Math.PI), 100 - r*Math.cos(i/tot*2*Math.PI)];
-$("#tacche").innerHTML = Array.from({length:60}, (_,i) => {
-  const [a,b] = punto(i,60,i%5 ? 93 : 87), [c,d] = punto(i,60,96);
-  return `<line class="${i%5 ? "" : "ora"}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const gruppi = {
+  stile:{elegante:"Elegante",tech:"Tech",minimal:"Minimal",neon:"Neon",vintage:"Vintage",sport:"Sportivo",rosa:"Oro rosa",galassia:"Galassia"},
+  numeri:{no:"Nessuno",arabi:"Arabi",romani:"Romani"},
+  moto:{fluida:"Fluidi",scatti:"A scatti",nascosta:"Nascosti"}
+};
+const titoli = {stile:"Stile",numeri:"Numeri",moto:"Secondi"};
+$("#gruppi").innerHTML = Object.entries(gruppi).map(([k,o]) => `<div class="gruppo"><p>${titoli[k]}</p>${Object.entries(o).map(([v,t]) => `<button data-g="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
+
+const punto = (i,n,r) => [100+r*Math.sin(i/n*2*Math.PI), 100-r*Math.cos(i/n*2*Math.PI)];
+$("#tacche").innerHTML = Array.from({length:120}, (_,i) => {
+  const [a,b] = punto(i,120,i%10 ? (i%2 ? 95 : 92) : 86), [c,d] = punto(i,120,98);
+  return `<line class="${i%10 ? "" : "o"}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
 }).join("");
 
 function applica(salva = true) {
@@ -184,13 +175,14 @@ function applica(salva = true) {
   for (const k of ["scala","luce","colore"]) b.style.setProperty("--"+k, conf[k]);
   conf.lancetta ? b.style.setProperty("--lancetta", conf.lancetta) : b.style.removeProperty("--lancetta");
   $("#s").style.display = conf.moto === "nascosta" ? "none" : "";
-  const romani = "XII I II III IV V VI VII VIII IX X XI".split(" ");
-  $("#numeri").innerHTML = conf.numeri === "no" ? "" : romani.map((r,i) => {
-    const [x,y] = punto(i,12,74);
+  const rom = "XII I II III IV V VI VII VIII IX X XI".split(" ");
+  $("#numeri").innerHTML = conf.numeri === "no" ? "" : rom.map((r,i) => {
+    const [x,y] = punto(i,12,72);
     return `<text x="${x}" y="${y}">${conf.numeri === "romani" ? r : i || 12}</text>`;
   }).join("");
-  menu.querySelectorAll("[data-k]").forEach(el => el.value = conf[el.dataset.k] || getComputedStyle(b).getPropertyValue("--acc").trim());
-  document.querySelectorAll(".tavola").forEach((t,i) => t.classList.toggle("scelta", FOTO[i] === conf.foto));
+  tutti("[data-g]").forEach(e => e.setAttribute("aria-pressed", conf[e.dataset.g] === e.dataset.v));
+  tutti("[data-k]").forEach(e => e.value = conf[e.dataset.k] || getComputedStyle(b).getPropertyValue("--acc").trim());
+  tutti(".foto").forEach((e,i) => e.classList.toggle("scelta", FOTO[i] === conf.foto));
   if (salva) try { localStorage.setItem("orologges", JSON.stringify(conf)); } catch (e) {}
 }
 
@@ -200,9 +192,9 @@ function parla() {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
     [440,660].forEach((f,i) => {
-      const t = ctx.currentTime + i*.09, o = ctx.createOscillator(), g = ctx.createGain();
+      const t = ctx.currentTime+i*.09, o = ctx.createOscillator(), g = ctx.createGain();
       o.type = "triangle"; o.frequency.value = f;
-      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t+.3);
+      g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.3);
       o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.31);
     });
   } catch (e) {}
@@ -213,24 +205,26 @@ function parla() {
     speechSynthesis.speak(u);
   } catch (e) { stato.textContent = "Voce non supportata qui, usato suono."; }
 }
-
 function festa(forza) {
   clearTimeout(timer);
-  wrap.classList.remove("festa");
-  wrap.querySelectorAll(".scheggia").forEach(e => e.remove());
-  void wrap.offsetWidth;
-  wrap.classList.add("festa");
   stato.textContent = "Orologges!";
-  if (!calmo.matches) for (let i = 0; i < 36; i++) {
-    const el = document.createElement("i"), r = wrap.offsetWidth/2;
-    el.className = "scheggia";
-    wrap.prepend(el);
-    const a = `translate(-50%,-50%) rotate(${i*10}deg)`;
-    el.animate([{transform:`${a} translateY(-${r}px) scaleY(0)`,opacity:1},{transform:`${a} translateY(-${r*(i%2 ? 1.45 : 1.75)}px) scaleY(1)`,opacity:0}],
-      {duration:1600,easing:"cubic-bezier(.2,.7,.1,1)",fill:"forwards"}).onfinish = () => el.remove();
-  }
   if (audioOn || forza) parla();
-  timer = setTimeout(() => { wrap.classList.remove("festa"); stato.textContent = ""; }, 2300);
+  timer = setTimeout(() => stato.textContent = "", 2600);
+  if (calmo.matches) return;
+  document.getAnimations().filter(a => a.id === "festa").forEach(a => a.cancel());
+  const anima = (el,k,d) => { const a = el.animate(k,{duration:d,easing:"cubic-bezier(.3,.6,.2,1)"}); a.id = "festa"; return a; };
+  anima($(".lampo"), [{opacity:0,transform:"scale(1.6)"},{opacity:.8,offset:.2},{opacity:0,transform:"scale(1)"}], 2200);
+  anima($(".scia"), [{opacity:0,transform:"translateX(100vw) skewX(-12deg)",filter:"blur(12px)"},{opacity:1,filter:"blur(0)",offset:.4},{opacity:0,transform:"translateX(-100%) skewX(0deg)"}], 2500);
+  anima($(".clock"), [{transform:"none"},{transform:"translateZ(130px) rotateZ(-12deg)",filter:"brightness(1.3)",offset:.35},{transform:"none"}], 2000);
+  const r = wrap.getBoundingClientRect();
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("i"), a = i*2.4, d = r.width*(.6+Math.random()*.8);
+    p.className = "p";
+    p.style.left = r.left+r.width/2+"px"; p.style.top = r.top+r.height/2+"px";
+    document.body.append(p);
+    anima(p, [{transform:"scale(2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,opacity:0}], 1200+Math.random()*1000).onfinish = () => p.remove();
+    setTimeout(() => p.remove(), 2500);
+  }
 }
 $("#audio").onclick = e => {
   audioOn = !audioOn;
@@ -240,22 +234,6 @@ $("#audio").onclick = e => {
 };
 $("#test").onclick = () => festa(true);
 
-let minuto = Math.floor(Date.now()/60000);
-setInterval(() => {
-  const ora = Math.floor(Date.now()/60000);
-  if (ora === minuto) return;
-  minuto = ora;
-  if (new Date().getSeconds() < 3) festa();
-}, 250);
-
-(function tic() {
-  const n = new Date();
-  const s = n.getSeconds() + (conf.moto === "scatti" || calmo.matches ? 0 : n.getMilliseconds()/1000);
-  const m = n.getMinutes() + n.getSeconds()/60, h = n.getHours()%12 + m/60;
-  for (const [id,g] of [["#h",h*30],["#m",m*6],["#s",s*6]]) $(id).setAttribute("transform", `rotate(${g} 100 100)`);
-  requestAnimationFrame(tic);
-})();
-
 const vai = y => scrollTo({top:y, behavior:calmo.matches ? "auto" : "smooth"});
 $("#giu").onclick = () => vai($(".gallery").offsetTop);
 $("#su").onclick = () => vai(0);
@@ -263,21 +241,29 @@ $("#su").onclick = () => vai(0);
 let indice = 0, tocco = 0;
 const grande = viewer.querySelector("img");
 function mostra(i) {
-  indice = (i + FOTO.length) % FOTO.length;
-  grande.src = FOTO[indice];
-  grande.alt = "Foto " + (indice+1);
+  indice = (i+FOTO.length)%FOTO.length;
+  grande.src = FOTO[indice]; grande.alt = "Foto "+(indice+1);
   $("#conta").textContent = `${indice+1} di ${FOTO.length}`;
+  if (!calmo.matches) grande.animate([{opacity:0,filter:"blur(14px)",transform:"scale(1.04)"},{}],{duration:600,easing:"ease-out"});
 }
+const vedi = new IntersectionObserver(v => v.forEach(e => e.isIntersecting && e.target.classList.add("visto")), {threshold:.12});
 FOTO.forEach((src,i) => {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "tavola";
-  b.innerHTML = `<span class="cornice"><img src="${src}" alt="Foto ${i+1}" loading="lazy"></span><small>Tav. ${i+1}</small>`;
+  b.className = "foto";
+  b.innerHTML = `<span><img src="${src}" alt="Foto ${i+1}"></span><small>Tav. ${i+1}</small>`;
   b.onclick = () => { mostra(i); viewer.showModal(); };
-  $(".grid").append(b);
+  b.onpointermove = e => {
+    if (e.pointerType !== "mouse" || calmo.matches) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--x", (e.clientX-r.left-r.width/2)*.04+"px");
+    b.style.setProperty("--y", (e.clientY-r.top-r.height/2)*.04+"px");
+  };
+  b.onpointerleave = () => { b.style.removeProperty("--x"); b.style.removeProperty("--y"); };
+  $(".flusso").append(b); vedi.observe(b);
 });
 viewer.onclick = e => {
-  if (e.target.dataset.passo) mostra(indice + Number(e.target.dataset.passo));
-  else if (e.target === viewer || e.target.id === "chiudiFoto") viewer.close();
+  if (e.target.dataset.passo) mostra(indice+Number(e.target.dataset.passo));
+  else if (e.target.id === "chiudiFoto") viewer.close();
 };
 viewer.onkeydown = e => {
   if (e.key === "ArrowLeft") mostra(indice-1);
@@ -285,13 +271,17 @@ viewer.onkeydown = e => {
 };
 grande.ontouchstart = e => tocco = e.touches[0].clientX;
 grande.ontouchend = e => {
-  const d = e.changedTouches[0].clientX - tocco;
-  if (Math.abs(d) > 50) mostra(indice + (d < 0 ? 1 : -1));
+  const d = e.changedTouches[0].clientX-tocco;
+  if (Math.abs(d) > 50) mostra(indice+(d < 0 ? 1 : -1));
 };
 $("#usa").onclick = () => { conf.foto = FOTO[indice]; applica(); viewer.close(); vai(0); };
 
+menu.onclick = e => {
+  const {g,v} = e.target.dataset;
+  if (g) { conf[g] = v; applica(); }
+  else if (e.target === menu && e.offsetX < 0) menu.close();
+};
 menu.oninput = e => { conf[e.target.dataset.k] = e.target.value; applica(); };
-menu.onclick = e => { if (e.target === menu) menu.close(); };
 $("#apri").onclick = () => menu.showModal();
 $("#chiudi").onclick = () => menu.close();
 $("#tema").onclick = () => { conf.lancetta = ""; applica(); };
@@ -300,6 +290,39 @@ $("#reset").onclick = () => {
   try { localStorage.removeItem("orologges"); } catch (e) {}
   menu.close(); vai(0);
 };
+
+let mx = 0, my = 0, x = 0, y = 0, sy = scrollY;
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5;
+});
+let minuto = Math.floor(Date.now()/60000);
+setInterval(() => {
+  const m = Math.floor(Date.now()/60000);
+  if (m !== minuto) { minuto = m; if (new Date().getSeconds() < 3) festa(); }
+}, 250);
+
+(function tic() {
+  const n = new Date();
+  const s = n.getSeconds()+(conf.moto === "scatti" || calmo.matches ? 0 : n.getMilliseconds()/1000);
+  const m = n.getMinutes()+n.getSeconds()/60, h = n.getHours()%12+m/60;
+  for (const [id,g] of [["#h",h*30],["#m",m*6],["#s",s*6]]) $(id).setAttribute("transform",`rotate(${g} 100 100)`);
+  if (!calmo.matches) {
+    x += (mx-x)*.06; y += (my-y)*.06; sy += (scrollY-sy)*.09;
+    $(".tilt").style.transform = `rotateY(${x*28}deg) rotateX(${-y*28}deg)`;
+    $(".vetro").style.setProperty("--gx", 40+x*90+"%");
+    $(".vetro").style.setProperty("--gy", 30+y*90+"%");
+    wrap.style.translate = `0 ${sy*.18}px`;
+    $("h1").style.translate = `0 ${sy*-.12}px`;
+    tutti(".nastro span").forEach((e,i) => e.style.translate = `${i ? sy*.5-innerWidth*.6 : -sy*.5}px 0`);
+    tutti(".foto").forEach((e,i) => {
+      const r = e.getBoundingClientRect(), prima = parseFloat(e.style.translate.split(" ")[1]) || 0;
+      const d = r.top-prima+r.height/2-innerHeight/2;
+      e.style.translate = `0 ${Math.max(-50,Math.min(50,d*[0,.09,-.05,.11,0,-.07][i]))}px`;
+    });
+  }
+  requestAnimationFrame(tic);
+})();
 applica(false);
 </script>
 </body>
