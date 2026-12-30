@@ -4,383 +4,273 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orologio Amico - Orologges</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blu:#0a1f44;--notte:#040b1c;--oro:#d9b56a;--avorio:#f4f1ea}
-body{background:var(--notte);color:var(--avorio);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+body{--carta:#dcd9d0;--ink:#1b1b17;--acc:#c23a1e;--cassa:#1b1b17;--riga:color-mix(in srgb,var(--ink) 22%,transparent);
+  background:var(--carta);color:var(--ink);font:400 1rem/1.5 Archivo,system-ui,sans-serif;overflow-x:hidden;transition:background .6s,color .6s}
+body[data-stile=tech]{--carta:#121513;--ink:#dce3dc;--acc:#8fbf3f;--cassa:#2c332e}
+body[data-stile=minimal]{--carta:#ecebe7;--ink:#222;--acc:#222;--cassa:#fbfaf7}
+body[data-stile=neon]{--carta:#151316;--ink:#e9e4e8;--acc:#e8467c;--cassa:#e8467c}
+body[data-stile=vintage]{--carta:#c9b99a;--ink:#2e2115;--acc:#7c3416;--cassa:#5a3d24}
+body[data-stile=sport]{--carta:#1d1e1f;--ink:#eeeae0;--acc:#e8b21a;--cassa:#e8b21a}
+body[data-stile=rosa]{--carta:#e4d3cc;--ink:#35211f;--acc:#9d4f45;--cassa:#b98274}
+body[data-stile=galassia]{--carta:#141a2b;--ink:#dfe0e6;--acc:#c6a866;--cassa:#2b3554}
+body[data-stile=tech] .clock{border-radius:18%}
+body[data-stile=vintage] .dial-photo{filter:sepia(.65) brightness(var(--luce,1))}
+body.party-bg{animation:festa .3s steps(1) infinite alternate}
+@keyframes festa{50%{background:var(--acc)}}
 
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4svh;padding:24px 16px 70px;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,#1b448c 0,var(--blu) 35%,var(--notte) 75%)}
-.hero::before{content:"";position:absolute;width:180vmax;height:180vmax;left:50%;top:50%;margin:-90vmax;
-  background:repeating-conic-gradient(rgba(255,255,255,.035) 0 3deg,transparent 3deg 9deg);
-  -webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:giro 120s linear infinite}
-@keyframes giro{to{transform:rotate(360deg)}}
-.hero>*{position:relative}
-body.party-bg .hero{animation:disco .3s infinite alternate}
-@keyframes disco{0%{background:#26004d}50%{background:#590024}100%{background:#003857}}
+button,select,input{font:inherit;color:inherit;accent-color:var(--acc)}
+button{background:none;border:0;cursor:pointer}
+.link{padding:12px 0;text-align:left;border-bottom:1px solid var(--riga);display:flex;justify-content:space-between;gap:24px;transition:padding .5s cubic-bezier(.2,.7,.1,1),border-color .5s,color .3s}
+.link::after{content:"+";color:var(--acc)}
+.link:hover{padding-left:10px;border-color:var(--ink)}
+.link.active{color:var(--acc);border-color:var(--acc)}
+.link.active::after{content:"●"}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 
-.brand{font:700 clamp(3rem,13vw,6.5rem)/1 "Cormorant Garamond",serif;background:linear-gradient(100deg,#8d6b2f,#fff0c4 45%,#b8914a 70%,#f5dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:28px;padding:20px 22px 26px;position:relative}
+h1{font:400 clamp(4.6rem,23vw,17rem)/.78 "Bodoni Moda",serif;letter-spacing:-.065em;pointer-events:none}
+h1 span{display:block}
+h1 span+span{font-style:italic;padding-left:.7em}
+.clock-wrapper{--size:calc(min(74vw,44svh) * var(--scala,1));position:relative;justify-self:end;display:grid;place-items:center;margin:-7vw 6px 0 0;z-index:2}
+.clock{position:relative;width:var(--size);aspect-ratio:1;border-radius:50%;background:var(--cassa);padding:10px;outline:1px solid var(--riga);outline-offset:14px}
+.face{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+.dial-photo{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;transform:translateX(-50%);background:#f4f1e8;box-shadow:0 0 3px #0009}
+.hour-hand{width:7px;height:27%}.minute-hand{width:4px;height:41%}
+.second-hand{width:2px;height:46%;background:var(--lancetta,var(--acc))}
+.center-cap{position:absolute;inset:50% auto auto 50%;width:12px;height:12px;border-radius:50%;background:var(--lancetta,var(--acc));transform:translate(-50%,-50%)}
+.nums{position:absolute;inset:0;color:#f4f1e8;font:400 calc(var(--size)*.075) "Bodoni Moda",serif;text-shadow:0 0 6px #000}
+.nums span{position:absolute;transform:translate(-50%,-50%)}
+.piede{display:grid;width:min(100%,300px)}
+#status{min-height:1.5em;color:var(--acc);font:italic 1.2rem "Bodoni Moda",serif}
 
-.clock-wrapper{display:grid;place-items:center;--size:min(80vw,400px,52svh);z-index:10}
-.clock{position:relative;width:var(--size);aspect-ratio:1;border-radius:50%;z-index:5;
-  background:conic-gradient(#fff,#7d8798,#eef1f6,#5d677a,#fff,#8b95a6,#f7f8fa,#646e82,#fff);
-  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px var(--oro),inset 0 0 6px #000}
-.face{position:absolute;inset:5.5%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--oro),0 0 0 7px var(--notte)}
-.dial-photo{width:100%;height:100%;object-fit:cover;display:block}
-.face::after,.face::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.face::before{background:repeating-conic-gradient(from -.6deg,#fff 0 1.2deg,transparent 1.2deg 6deg);
-  -webkit-mask:radial-gradient(closest-side,transparent 92%,#000 93% 98%,transparent 99%);mask:radial-gradient(closest-side,transparent 92%,#000 93% 98%,transparent 99%)}
-.face::after{background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 42%);box-shadow:inset 0 0 40px rgba(0,0,0,.55);z-index:6}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;transform:translateX(-50%);box-shadow:0 0 10px rgba(0,0,0,.6);border-radius:50% 50% 2px 2px/12px 12px 2px 2px}
-.hour-hand{width:9px;height:26%;background:linear-gradient(90deg,#fff 50%,#b9c0cc 50%);z-index:2}
-.minute-hand{width:6px;height:40%;background:linear-gradient(90deg,#fff 50%,#b9c0cc 50%);z-index:3}
-.second-hand{width:2px;height:45%;background:var(--oro);z-index:4}
-.center-cap{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--oro);border:4px solid #fff;transform:translate(-50%,-50%);z-index:5}
-
-.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;z-index:40}
-button{font:600 .95rem Manrope,system-ui,sans-serif;color:var(--avorio);background:rgba(255,255,255,.07);border:1px solid rgba(217,181,106,.6);padding:13px 22px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
-button:hover{background:var(--oro);color:var(--notte)}
-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-button.active{background:#1f9d74;border-color:#7ee2bd;color:#fff}
-#status{min-height:1.3em;margin-top:-2svh;color:var(--oro);font-weight:800}
-.down{position:absolute!important;bottom:16px;border:0;background:none}
-
-.shockwave{position:absolute;width:var(--size);aspect-ratio:1;border-radius:50%;border:3px solid var(--oro);opacity:0;pointer-events:none;z-index:15}
-.epic-mode .clock{animation:epic 2.2s ease-out forwards}
+.shockwave{position:absolute;width:var(--size);aspect-ratio:1;border-radius:50%;border:1px solid var(--acc);opacity:0;pointer-events:none}
+.epic-mode .clock{animation:epic 2.2s cubic-bezier(.3,.7,.2,1)}
 .epic-mode .shockwave{animation:onda 1.1s ease-out infinite}
-@keyframes epic{0%{transform:none}25%{transform:scale(1.18) rotate(-15deg);filter:saturate(2.2)}55%{transform:scale(1.2) rotate(360deg);filter:hue-rotate(140deg)}100%{transform:scale(1) rotate(360deg)}}
-@keyframes onda{from{transform:scale(.95);opacity:1}to{transform:scale(2.1);opacity:0}}
-.banner{position:absolute;font:700 clamp(2.6rem,12vw,5.5rem) "Cormorant Garamond",serif;color:#ffe29a;text-shadow:0 4px 0 #8a1c2b,0 0 35px #facc15;opacity:0;pointer-events:none;z-index:35;white-space:nowrap}
-.epic-mode .banner{animation:banner 2.2s ease-out forwards}
-@keyframes banner{0%{opacity:0;transform:scale(0) rotate(-20deg)}25%{opacity:1;transform:scale(1.2) rotate(6deg)}70%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:scale(1.6) rotate(8deg)}}
-#confetti-container{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
-.confetti{position:absolute;top:50%;left:50%;border-radius:2px;animation:blast 1.7s ease-out forwards}
-@keyframes blast{to{transform:translate(var(--tx),var(--ty)) rotate(720deg);opacity:0}}
+@keyframes epic{30%{transform:scale(1.14) rotate(-15deg)}65%{transform:scale(1.18) rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes onda{from{opacity:1}to{transform:scale(2);opacity:0}}
+.banner{position:absolute;z-index:5;font:italic 400 clamp(3rem,13vw,8rem) "Bodoni Moda",serif;background:var(--ink);color:var(--carta);padding:0 .25em;opacity:0;pointer-events:none;white-space:nowrap}
+.epic-mode .banner{animation:banner 2.2s ease}
+@keyframes banner{0%{opacity:0;transform:translateY(40px) rotate(-6deg)}20%,75%{opacity:1;transform:rotate(-6deg)}100%{opacity:0;transform:translateY(-40px) rotate(-6deg)}}
+#confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+#confetti i{position:absolute;top:50%;left:50%;width:5px;height:18px;animation:volo 1.7s ease-out forwards}
+@keyframes volo{to{transform:translate(var(--x),var(--y)) rotate(700deg);opacity:0}}
 
-.gallery{min-height:100vh;background:var(--avorio);color:var(--blu);padding:80px 18px 50px;text-align:center}
-.gallery h2{font:500 clamp(2.8rem,10vw,6rem)/1 "Cormorant Garamond",serif}
-.gallery p{margin:14px 0 40px;color:#596579}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:10px;max-width:1200px;margin:0 auto 40px}
-.photo{position:relative;overflow:hidden;border:0;border-radius:6px;padding:0;background:linear-gradient(145deg,#173a73,var(--notte));color:var(--oro)}
-.photo:nth-child(6n+1),.photo:nth-child(6n+5){grid-row:span 2}
-.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.photo:hover img{transform:scale(1.07)}
-div.photo{display:grid;place-items:center;font:500 1.5rem "Cormorant Garamond",serif}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:260px}.photo:nth-child(6n+1){grid-column:span 2}}
-.gallery>button{background:var(--blu)}
-dialog{margin:auto;border:0;background:none;text-align:center;max-width:96vw}
-dialog::backdrop{background:rgba(4,11,28,.95)}
-dialog img{display:block;max-width:92vw;max-height:74vh;margin:0 auto 16px}
-@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.gallery{padding:18vh 22px 40px;border-top:1px solid var(--riga);max-width:1200px;margin:auto}
+h2{font:400 clamp(3.2rem,12vw,8rem)/.9 "Bodoni Moda",serif;letter-spacing:-.045em}
+.gallery p{margin:18px 0 9vh auto;width:13em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:12px;row-gap:7vh;align-items:start}
+.photo{overflow:hidden;line-height:0}
+.photo img{width:100%;transition:transform 1.1s cubic-bezier(.2,.7,.1,1),filter .6s}
+.photo:hover img{transform:scale(1.04);filter:contrast(1.08)}
+.photo:nth-child(1){grid-column:1/10}
+.photo:nth-child(2){grid-column:6/13;margin-top:-11vh;z-index:1;border:6px solid var(--carta)}
+.photo:nth-child(3){grid-column:1/7}
+.photo:nth-child(4){grid-column:8/13;margin-top:12vh}
+.photo:nth-child(5){grid-column:3/13}
+.photo:nth-child(6){grid-column:1/8;margin-top:-5vh;z-index:1;border:6px solid var(--carta)}
+#su{margin-top:12vh;width:min(100%,300px)}
+
+#apri{position:fixed;top:14px;right:16px;z-index:6;padding:7px 14px;border:1px solid var(--riga);border-radius:2px;background:var(--carta)}
+dialog{color:var(--ink);background:var(--carta);border:1px solid var(--riga)}
+dialog::backdrop{background:#10100ecc}
+#menu{margin:0 0 0 auto;height:100%;max-height:100%;width:min(88vw,380px);padding:28px 24px}
+#menu label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--riga)}
+#menu select,#menu input[type=range]{width:150px;background:var(--carta)}
+#menu .link{width:100%}
+#viewer{margin:auto;padding:14px;width:min(94vw,800px);text-align:center}
+#viewer img{max-width:100%;max-height:66svh}
+#viewer button{padding:10px 14px}
+#viewer #usa{display:block;margin:8px auto;background:var(--ink);color:var(--carta)}
+@media(min-width:800px){
+  .hero{grid-template-columns:1fr auto;padding:40px 6vw}
+  h1{grid-column:1/-1}
+  .clock-wrapper{--size:calc(min(42vw,66svh) * var(--scala,1));grid-area:1/2/3/3;align-self:center;margin:8vh 0 0}
+  .piede{grid-area:2/1;align-self:end}
+}
 </style>
 </head>
 <body>
+<button id="apri" type="button">Personalizza</button>
 <header class="hero">
-  <h1 class="brand">Orologges</h1>
+  <h1><span>Oro</span><span>logges</span></h1>
   <div class="clock-wrapper">
     <div class="shockwave"></div>
-    <div class="clock">
-      <div class="face">
-        <img src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg" alt="Quadrante" class="dial-photo">
-        <div class="hand hour-hand"></div>
-        <div class="hand minute-hand"></div>
-        <div class="hand second-hand"></div>
-        <div class="center-cap"></div>
-      </div>
-    </div>
-    <div class="banner">OROLOGGES!</div>
+    <div class="clock"><div class="face">
+      <img src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg" alt="Quadrante" class="dial-photo">
+      <div class="nums"></div>
+      <div class="hand hour-hand"></div><div class="hand minute-hand"></div><div class="hand second-hand"></div>
+      <div class="center-cap"></div>
+    </div></div>
+    <div class="banner">Orologges!</div>
   </div>
-  <div id="status"></div>
-  <div class="controls">
-    <button id="audio-btn" type="button">🔊 Attiva Audio</button>
-    <button id="test-btn" type="button">⚡ Test Orologges</button>
+  <div class="piede">
+    <div id="status"></div>
+    <button class="link" id="audio">Attiva audio</button>
+    <button class="link" id="test">Test Orologges</button>
+    <button class="link" id="giu">Vai alla galleria</button>
   </div>
-  <button class="down" id="down-btn" type="button">Scopri la galleria ↓</button>
 </header>
 
 <main class="gallery">
   <h2>La galleria</h2>
-  <p>Tocca una foto per ingrandirla.</p>
+  <p>Tocca una foto per ingrandirla o metterla nel quadrante.</p>
   <div class="grid"></div>
-  <button id="up-btn" type="button">Torna all’orologio ↑</button>
+  <button class="link" id="su">Torna all’orologio</button>
 </main>
+<div id="confetti"></div>
 
-<div id="confetti-container"></div>
 <dialog id="viewer">
   <img alt="">
-  <button type="button" data-step="-1" aria-label="Precedente">←</button>
-  <button type="button" data-close>Chiudi</button>
-  <button type="button" data-step="1" aria-label="Successiva">→</button>
+  <button id="usa">Metti nel quadrante</button>
+  <button data-passo="-1">Precedente</button><button data-chiudi>Chiudi</button><button data-passo="1">Successiva</button>
+</dialog>
+
+<dialog id="menu">
+  <h2 style="font-size:2.4rem">Su misura</h2>
+  <label>Stile<select data-k="stile">
+    <option value="elegante">Elegante</option><option value="tech">Tech</option><option value="minimal">Minimal</option><option value="neon">Neon</option><option value="vintage">Vintage</option><option value="sport">Sportivo</option><option value="rosa">Oro rosa</option><option value="galassia">Galassia</option>
+  </select></label>
+  <label>Numeri<select data-k="numeri"><option value="no">Nessuno</option><option value="arabi">Arabi</option><option value="romani">Romani</option></select></label>
+  <label>Secondi<select data-k="moto"><option value="fluida">Fluidi</option><option value="scatti">A scatti</option><option value="nascosta">Nascosti</option></select></label>
+  <label>Colore secondi<input type="color" data-k="lancetta"></label>
+  <label>Grandezza<input type="range" data-k="scala" min=".7" max="1.1" step=".05"></label>
+  <label>Luminosità<input type="range" data-k="luce" min=".5" max="1.4" step=".05"></label>
+  <label>Colore foto<input type="range" data-k="colore" min="0" max="2" step=".1"></label>
+  <button class="link" id="reset">Ripristina tutto</button>
+  <button class="link" id="chiudi">Chiudi</button>
 </dialog>
 
 <script>
-// AGGIUNGI QUI LE TUE FOTO, es: ["foto/mare.jpg", "foto/festa.jpg"]
-const FOTO = ["c6fe029c-4ab7-45a1-9194-233a9405a423.jpeg", "c8945c75-6b3a-4d46-a143-625eb87403d7.jpeg", "IMG_0147.jpeg", "IMG_0316.jpeg", "IMG_2645.jpeg", "IMG_2744.jpeg"];
+const FOTO = ["c6fe029c-4ab7-45a1-9194-233a9405a423.jpeg","c8945c75-6b3a-4d46-a143-625eb87403d7.jpeg","IMG_0147.jpeg","IMG_0316.jpeg","IMG_2645.jpeg","IMG_2744.jpeg"];
 
 const $ = s => document.querySelector(s);
-const hourHand = $(".hour-hand"), minuteHand = $(".minute-hand"), secondHand = $(".second-hand");
-const clockWrapper = $(".clock-wrapper"), confettiBox = $("#confetti-container");
-const audioBtn = $("#audio-btn"), statusEl = $("#status");
-let lastMinute = new Date().getMinutes(), audioEnabled = false, animTimer, audioCtx;
+const wrap = $(".clock-wrapper"), dial = $(".dial-photo"), secondi = $(".second-hand");
+const menu = $("#menu"), viewer = $("#viewer"), stato = $("#status");
+const base = {stile:"elegante",numeri:"no",moto:"fluida",lancetta:"",scala:"1",luce:"1",colore:"1",foto:dial.getAttribute("src")};
+let conf = {...base};
+try { conf = {...base, ...JSON.parse(localStorage.getItem("orologges"))}; } catch (e) {}
 
-function playBeep() {
-  try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    [440, 660].forEach((freq, i) => {
-      const t = audioCtx.currentTime + i * 0.09;
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.12, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.31);
-    });
-  } catch (e) {}
+function applica() {
+  const b = document.body;
+  b.dataset.stile = conf.stile;
+  dial.src = conf.foto;
+  for (const k of ["scala","luce","colore"]) b.style.setProperty("--"+k, conf[k]);
+  conf.lancetta ? b.style.setProperty("--lancetta", conf.lancetta) : b.style.removeProperty("--lancetta");
+  secondi.style.display = conf.moto === "nascosta" ? "none" : "";
+  const romani = "XII I II III IV V VI VII VIII IX X XI".split(" ");
+  $(".nums").innerHTML = conf.numeri === "no" ? "" : romani.map((r,i) =>
+    `<span style="left:${50+39*Math.sin(i*Math.PI/6)}%;top:${50-39*Math.cos(i*Math.PI/6)}%">${conf.numeri === "romani" ? r : i || 12}</span>`).join("");
+  menu.querySelectorAll("[data-k]").forEach(el => el.value = conf[el.dataset.k] || "#c23a1e");
+  try { localStorage.setItem("orologges", JSON.stringify(conf)); } catch (e) {}
 }
 
-function speakOrologges() {
-  playBeep();
+let audioOn = false, ctx, timer;
+function parla() {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    [440,660].forEach((f,i) => {
+      const t = ctx.currentTime + i*.09, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t+.3);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.31);
+    });
+  } catch (e) {}
   if (!("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance("Orologges!");
-    u.lang = "it-IT";
-    u.rate = 0.95;
-    u.pitch = 1.2;
+    u.lang = "it-IT"; u.rate = .95; u.pitch = 1.2;
     speechSynthesis.speak(u);
-  } catch (e) {
-    statusEl.textContent = "Voce non supportata qui, usato suono.";
-  }
+  } catch (e) { stato.textContent = "Voce non supportata qui, usato suono."; }
 }
 
-audioBtn.onclick = () => {
-  audioEnabled = !audioEnabled;
-  audioBtn.classList.toggle("active", audioEnabled);
-  audioBtn.textContent = audioEnabled ? "🔊 Audio Attivo" : "🔇 Audio Disattivo";
-  if (audioEnabled) speakOrologges();
-};
-
-function spawnConfetti() {
-  const colors = ["#d9b56a", "#fff0c4", "#38bdf8", "#4ade80", "#ef4444", "#a855f7"];
-  for (let i = 0; i < 50; i++) {
-    const el = document.createElement("div");
-    const a = Math.random() * Math.PI * 2, d = 140 + Math.random() * 280;
-    el.className = "confetti";
-    el.style.background = colors[i % colors.length];
-    el.style.setProperty("--tx", `${Math.cos(a) * d}px`);
-    el.style.setProperty("--ty", `${Math.sin(a) * d}px`);
-    el.style.width = el.style.height = `${7 + Math.random() * 8}px`;
-    confettiBox.appendChild(el);
-    setTimeout(() => el.remove(), 1800);
-  }
-}
-
-function triggerOrologges(forceSpeak = false) {
-  clearTimeout(animTimer);
-  clockWrapper.classList.remove("epic-mode");
-  document.body.classList.remove("party-bg");
+function festa(forza) {
+  clearTimeout(timer);
+  wrap.classList.remove("epic-mode"); document.body.classList.remove("party-bg");
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    clockWrapper.classList.add("epic-mode");
-    document.body.classList.add("party-bg");
-    spawnConfetti();
-    if (audioEnabled || forceSpeak) speakOrologges();
-    statusEl.textContent = "OROLOGGES!";
+    wrap.classList.add("epic-mode"); document.body.classList.add("party-bg");
+    for (let i = 0; i < 50; i++) {
+      const el = document.createElement("i"), a = Math.random()*6.28, d = 140 + Math.random()*280;
+      el.style.background = ["var(--acc)","var(--ink)","#c6a866"][i%3];
+      el.style.setProperty("--x", Math.cos(a)*d+"px"); el.style.setProperty("--y", Math.sin(a)*d+"px");
+      $("#confetti").append(el); setTimeout(() => el.remove(), 1800);
+    }
+    stato.textContent = "Orologges!";
+    if (audioOn || forza) parla();
   }));
-  animTimer = setTimeout(() => {
-    clockWrapper.classList.remove("epic-mode");
-    document.body.classList.remove("party-bg");
-    statusEl.textContent = "";
+  timer = setTimeout(() => {
+    wrap.classList.remove("epic-mode"); document.body.classList.remove("party-bg"); stato.textContent = "";
   }, 2300);
 }
-$("#test-btn").onclick = () => triggerOrologges(true);
+$("#audio").onclick = e => {
+  audioOn = !audioOn;
+  e.target.classList.toggle("active", audioOn);
+  e.target.textContent = audioOn ? "Audio attivo" : "Audio disattivo";
+  if (audioOn) parla();
+};
+$("#test").onclick = () => festa(true);
 
-function updateClock() {
-  const now = new Date();
-  const m = now.getMinutes();
-  const s = now.getSeconds() + now.getMilliseconds() / 1000;
-  const min = m + s / 60, hr = (now.getHours() % 12) + min / 60;
-  hourHand.style.transform = `translateX(-50%) rotate(${hr * 30}deg)`;
-  minuteHand.style.transform = `translateX(-50%) rotate(${min * 6}deg)`;
-  secondHand.style.transform = `translateX(-50%) rotate(${s * 6}deg)`;
-  if (m !== lastMinute) {
-    lastMinute = m;
-    triggerOrologges();
-  }
-  requestAnimationFrame(updateClock);
-}
-updateClock();
+let ultimo = new Date().getMinutes();
+(function tic() {
+  const n = new Date(), m = n.getMinutes();
+  const s = n.getSeconds() + (conf.moto === "scatti" ? 0 : n.getMilliseconds()/1000);
+  const min = m + s/60, ore = n.getHours()%12 + min/60;
+  [[".hour-hand",ore*30],[".minute-hand",min*6],[".second-hand",s*6]].forEach(([q,g]) => $(q).style.transform = `translateX(-50%) rotate(${g}deg)`);
+  if (m !== ultimo) { ultimo = m; festa(); }
+  requestAnimationFrame(tic);
+})();
 
-// Scorrimento fluido
-let gliding = false;
-function glide(target) {
-  if (gliding) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, target);
-  gliding = true;
-  const from = scrollY, start = performance.now();
-  (function step(t) {
-    const p = Math.min(Math.max((t - start) / 1400, 0), 1);
-    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    scrollTo(0, from + (target - from) * e);
-    if (p < 1) requestAnimationFrame(step);
-    else gliding = false;
-  })(start);
+let scorre = false;
+function scivola(a) {
+  if (scorre) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, a);
+  scorre = true;
+  const da = scrollY, t0 = performance.now();
+  (function passo(t) {
+    const p = Math.min(Math.max((t-t0)/1400, 0), 1);
+    scrollTo(0, da + (a-da) * (p < .5 ? 4*p*p*p : 1 - Math.pow(2-2*p, 3)/2));
+    p < 1 ? requestAnimationFrame(passo) : scorre = false;
+  })(t0);
 }
-const gallery = $(".gallery");
-$("#down-btn").onclick = () => glide(gallery.offsetTop);
-$("#up-btn").onclick = () => glide(0);
+const giu = () => $(".gallery").offsetTop;
+$("#giu").onclick = () => scivola(giu());
+$("#su").onclick = () => scivola(0);
 addEventListener("wheel", e => {
-  if ($("#viewer").open || e.ctrlKey) return;
-  if (gliding) e.preventDefault();
-  else if (e.deltaY > 0 && scrollY < 10) {
-    e.preventDefault();
-    glide(gallery.offsetTop);
-  }
-}, { passive: false });
+  if (menu.open || viewer.open || e.ctrlKey) return;
+  if (scorre) e.preventDefault();
+  else if (e.deltaY > 0 && scrollY < 10) { e.preventDefault(); scivola(giu()); }
+}, {passive:false});
 
-// Galleria
-const viewer = $("#viewer"), big = viewer.querySelector("img");
-let current = 0;
-function show(i) {
-  current = (i + FOTO.length) % FOTO.length;
-  big.src = FOTO[current];
-}
-(FOTO.length ? FOTO : Array(6).fill(null)).forEach((src, i) => {
-  const card = document.createElement(src ? "button" : "div");
-  card.className = "photo";
-  if (src) {
-    card.innerHTML = `<img src="${src}" alt="Foto ${i + 1}" loading="lazy">`;
-    card.onclick = () => { show(i); viewer.showModal(); };
-  } else card.textContent = `Foto ${i + 1}`;
-  $(".grid").append(card);
+let ora = 0;
+const grande = viewer.querySelector("img");
+function mostra(i) { ora = (i + FOTO.length) % FOTO.length; grande.src = FOTO[ora]; grande.alt = "Foto " + (ora+1); }
+FOTO.forEach((src,i) => {
+  const b = document.createElement("button");
+  b.className = "photo";
+  b.innerHTML = `<img src="${src}" alt="Foto ${i+1}" loading="lazy">`;
+  b.onclick = () => { mostra(i); viewer.showModal(); };
+  $(".grid").append(b);
 });
 viewer.onclick = e => {
-  const step = e.target.dataset.step;
-  if (step) show(current + Number(step));
-  else if (e.target === viewer || "close" in e.target.dataset) viewer.close();
+  if (e.target.dataset.passo) mostra(ora + Number(e.target.dataset.passo));
+  else if (e.target === viewer || "chiudi" in e.target.dataset) viewer.close();
 };
 viewer.onkeydown = e => {
-  if (e.key === "ArrowLeft") show(current - 1);
-  if (e.key === "ArrowRight") show(current + 1);
+  if (e.key === "ArrowLeft") mostra(ora-1);
+  if (e.key === "ArrowRight") mostra(ora+1);
 };
+$("#usa").onclick = () => { conf.foto = FOTO[ora]; applica(); viewer.close(); scivola(0); };
+
+menu.oninput = e => { conf[e.target.dataset.k] = e.target.value; applica(); };
+$("#apri").onclick = () => menu.showModal();
+$("#chiudi").onclick = () => menu.close();
+$("#reset").onclick = () => { conf = {...base}; applica(); menu.close(); scivola(0); };
+applica();
 </script>
 </body>
-  <style>
-.clock-wrapper{--size:calc(min(80vw,400px,52svh) * var(--scala,1))}
-.face .dial-photo{filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
-.second-hand{background:var(--lancetta,var(--oro))}
-.center-cap{background:var(--lancetta,var(--oro))}
-.nums{position:absolute;inset:0;z-index:1;font:700 calc(var(--size) * .065) Manrope,sans-serif;text-shadow:0 1px 6px #000}
-.nums span{position:absolute;transform:translate(-50%,-50%)}
-
-[data-stile=tech]{--oro:#00e5ff}
-[data-stile=tech] .hero{background:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px) 0 0/32px 32px,#020a10}
-[data-stile=tech] .clock{background:#06151f;border-radius:22%;box-shadow:0 0 40px #00e5ff88,inset 0 0 0 2px #00e5ff}
-[data-stile=tech] .nums{font-family:monospace;color:#00e5ff}
-[data-stile=minimal]{--oro:#ff4d2e}
-[data-stile=minimal] .hero{background:#e9e7e2;color:#111}
-[data-stile=minimal] .clock{background:#fff;box-shadow:0 30px 60px #0003}
-[data-stile=minimal] .controls button,[data-stile=minimal] .down{color:#111;border-color:#1116}
-[data-stile=neon]{--oro:#ff2bd6}
-[data-stile=neon] .hero{background:#0b0014}
-[data-stile=neon] .clock{background:#ff2bd6;box-shadow:0 0 25px #ff2bd6,0 0 80px #7a00ff}
-[data-stile=vintage]{--oro:#b87333}
-[data-stile=vintage] .hero{background:radial-gradient(#6b4a2f,#21140b)}
-[data-stile=vintage] .clock{background:conic-gradient(#8a5a2b,#e0b070,#6d421d,#d29c5c,#8a5a2b)}
-[data-stile=vintage] .dial-photo{filter:sepia(.7) brightness(var(--luce,1))}
-[data-stile=sport]{--oro:#ffd000}
-[data-stile=sport] .hero{background:repeating-linear-gradient(135deg,#111 0 18px,#181818 18px 36px)}
-[data-stile=sport] .clock{background:conic-gradient(#e10600 0 25%,#111 0 50%,#e10600 0 75%,#111 0)}
-[data-stile=rosa]{--oro:#e8a598}
-[data-stile=rosa] .hero{background:radial-gradient(#5a2a3c,#1a0a12)}
-[data-stile=rosa] .clock{background:conic-gradient(#ffe0d8,#b76e79,#ffd1c7,#a85f6a,#ffe0d8)}
-[data-stile=galassia]{--oro:#b69cff}
-[data-stile=galassia] .hero{background:radial-gradient(1px 1px at 20px 30px,#fff,transparent) 0 0/90px 110px,radial-gradient(circle,#35206e,#05031a 70%)}
-[data-stile=galassia] .clock{background:conic-gradient(#3b1d8f,#00c2ff,#ff5fd2,#3b1d8f)}
-
-#apri{position:fixed;top:14px;right:14px;z-index:40;background:#0a1f44}
-#menu{color:#fff;background:#111827;border:1px solid #fff3;border-radius:18px;padding:20px;width:min(92vw,420px);max-height:85svh;overflow:auto;text-align:left}
-#menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
-#menu select{font:inherit;padding:6px;border-radius:8px}
-#menu button{margin:6px 4px 0 0;color:#fff}
-#in-quadrante{display:block;margin:0 auto 12px}
-</style>
-
-<button id="apri" type="button">🎨 Personalizza</button>
-<dialog id="menu">
-  <h2>Personalizza</h2>
-  <label>Stile<select data-k="stile">
-    <option value="elegante">Elegante</option><option value="tech">Tech</option>
-    <option value="minimal">Minimal</option><option value="neon">Neon</option>
-    <option value="vintage">Vintage</option><option value="sport">Sportivo</option>
-    <option value="rosa">Oro rosa</option><option value="galassia">Galassia</option>
-  </select></label>
-  <label>Numeri<select data-k="numeri">
-    <option value="no">Nessuno</option><option value="arabi">Arabi</option><option value="romani">Romani</option>
-  </select></label>
-  <label>Lancetta secondi<select data-k="moto">
-    <option value="fluida">Fluida</option><option value="scatti">A scatti</option><option value="nascosta">Nascosta</option>
-  </select></label>
-  <label>Colore secondi<input type="color" data-k="lancetta"></label>
-  <label>Grandezza<input type="range" data-k="scala" min="0.7" max="1.1" step="0.05"></label>
-  <label>Luminosità foto<input type="range" data-k="luce" min="0.5" max="1.4" step="0.05"></label>
-  <label>Colore foto<input type="range" data-k="colore" min="0" max="2" step="0.1"></label>
-  <button type="button" id="reset">↺ Ripristina tutto</button>
-  <button type="button" id="chiudi">Chiudi</button>
-</dialog>
-
-<script>
-(() => {
-  const dial = $(".dial-photo"), originale = dial.getAttribute("src"), menu = $("#menu");
-  const base = { stile:"elegante", numeri:"no", moto:"fluida", lancetta:"", scala:"1", luce:"1", colore:"1", foto:originale };
-  let conf = { ...base };
-  try { conf = { ...base, ...JSON.parse(localStorage.getItem("orologges")) }; } catch (e) {}
-
-  const nums = document.createElement("div");
-  nums.className = "nums";
-  $(".face").append(nums);
-
-  function applica() {
-    document.body.dataset.stile = conf.stile;
-    dial.src = conf.foto;
-    ["scala", "luce", "colore"].forEach(k => document.body.style.setProperty("--" + k, conf[k]));
-    if (conf.lancetta) document.body.style.setProperty("--lancetta", conf.lancetta);
-    else document.body.style.removeProperty("--lancetta");
-    secondHand.style.display = conf.moto === "nascosta" ? "none" : "";
-    const romani = ["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
-    nums.innerHTML = conf.numeri === "no" ? "" : romani.map((r, i) => {
-      const a = i * Math.PI / 6;
-      return `<span style="left:${50 + 39 * Math.sin(a)}%;top:${50 - 39 * Math.cos(a)}%">${conf.numeri === "romani" ? r : i || 12}</span>`;
-    }).join("");
-    menu.querySelectorAll("[data-k]").forEach(el => el.value = conf[el.dataset.k] || "#d9b56a");
-    try { localStorage.setItem("orologges", JSON.stringify(conf)); } catch (e) {}
-  }
-
-  menu.oninput = e => { conf[e.target.dataset.k] = e.target.value; applica(); };
-  $("#apri").onclick = () => menu.showModal();
-  $("#chiudi").onclick = () => menu.close();
-  menu.addEventListener("wheel", e => e.stopPropagation());
-  $("#reset").onclick = () => { conf = { ...base }; applica(); menu.close(); glide(0); };
-
-  const scegli = document.createElement("button");
-  scegli.id = "in-quadrante";
-  scegli.type = "button";
-  scegli.textContent = "🕒 Metti nel quadrante";
-  big.after(scegli);
-  scegli.onclick = () => { conf.foto = FOTO[current]; applica(); viewer.close(); glide(0); };
-
-  (function scatti() {
-    if (conf.moto === "scatti")
-      secondHand.style.transform = `translateX(-50%) rotate(${new Date().getSeconds() * 6}deg)`;
-    requestAnimationFrame(scatti);
-  })();
-  applica();
-})();
-</script>
 </html>
