@@ -634,4 +634,182 @@ $("#timerReset").onclick = () => {
 
 // SVEGLIA
 let ultimoAllarme = "";
-$("#alarmTime").onchange = e => { conf.alarmTime = e.target.value; applica();
+$("#alarmTime").onchange = e => { conf.alarmTime = e.target.value; applica(); };
+$("#alarmToggle").onclick = () => { conf.alarmOn = !conf.alarmOn; applica(); if (conf.alarmOn) beep(660, .12); };
+
+// CRONOMETRO
+let cronoRun = false, cronoStartT = 0, cronoAcc = 0, cronoRaf;
+function fmtCrono(ms) {
+  const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), c = Math.floor((ms % 1000) / 10);
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(c).padStart(2,"0")}`;
+}
+function tickCrono() {
+  if (!cronoRun) return;
+  $("#cronoTime").textContent = fmtCrono(cronoAcc + (performance.now() - cronoStartT));
+  cronoRaf = requestAnimationFrame(tickCrono);
+}
+$("#cronoStart").onclick = () => {
+  if (cronoRun) {
+    cronoAcc += performance.now() - cronoStartT; cronoRun = false;
+    cancelAnimationFrame(cronoRaf); $("#cronoStart").textContent = "Riprendi";
+  } else {
+    cronoStartT = performance.now(); cronoRun = true;
+    $("#cronoStart").textContent = "Pausa"; tickCrono();
+  }
+};
+$("#cronoReset").onclick = () => {
+  cronoRun = false; cronoAcc = 0; cancelAnimationFrame(cronoRaf);
+  $("#cronoTime").textContent = "00:00.00"; $("#cronoStart").textContent = "Avvia";
+};
+
+const vai = y => scrollTo({top:y, behavior:calmo.matches ? "auto" : "smooth"});
+$("#btnStrumenti").onclick = () => vai($("#strumenti").offsetTop - 20);
+$("#giu").onclick = () => vai($(".gallery").offsetTop);
+$("#su").onclick = $("#inCima").onclick = () => vai(0);
+addEventListener("scroll", () => $("#inCima").hidden = scrollY < innerHeight, {passive:true});
+
+// GALLERIA E RICERCA
+let indice = 0, tocco = 0;
+const grande = viewer.querySelector("img");
+function mostra(i) {
+  indice = (i+FOTO.length)%FOTO.length;
+  grande.src = FOTO[indice]; grande.alt = TITOLI[indice] || "Foto "+(indice+1);
+  $("#conta").textContent = `${indice+1} di ${FOTO.length}`;
+  if (!calmo.matches) grande.animate([{opacity:0,filter:"blur(14px)",transform:"scale(1.04)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:600,easing:"ease-out"});
+}
+const vedi = new IntersectionObserver(v => v.forEach(e => e.isIntersecting && e.target.classList.add("visto")), {rootMargin:"0px 0px -5% 0px"});
+FOTO.forEach((src,i) => {
+  const b = document.createElement("button"), titolo = TITOLI[i] || "Foto "+(i+1);
+  b.type = "button"; b.className = "foto";
+  b.innerHTML = `<span><img src="${src}" alt="${titolo}" loading="lazy"></span><small>${titolo}</small>`;
+  b.querySelector("img").onerror = () => b.querySelector("small").textContent = "Immagine non disponibile";
+  b.onclick = () => { mostra(i); viewer.showModal(); };
+  b.onpointermove = e => {
+    if (e.pointerType !== "mouse" || calmo.matches) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--x", (e.clientX-r.left-r.width/2)*.03+"px");
+    b.style.setProperty("--y", (e.clientY-r.top-r.height/2)*.03+"px");
+  };
+  b.onpointerleave = () => { b.style.removeProperty("--x"); b.style.removeProperty("--y"); };
+  $(".flusso").append(b); vedi.observe(b);
+});
+$("#cerca").oninput = e => {
+  const q = e.target.value.trim().toLowerCase(), foto = [...tutti(".foto")];
+  foto.forEach((f,i) => f.hidden = !(TITOLI[i] || "Foto "+(i+1)).toLowerCase().includes(q));
+  $("#vuoto").hidden = foto.some(f => !f.hidden);
+};
+viewer.onclick = e => {
+  if (e.target.dataset.passo) mostra(indice+Number(e.target.dataset.passo));
+  else if (e.target.id === "chiudiFoto") viewer.close();
+};
+viewer.onkeydown = e => {
+  if (e.key === "ArrowLeft") mostra(indice-1);
+  if (e.key === "ArrowRight") mostra(indice+1);
+};
+grande.ontouchstart = e => tocco = e.touches[0].clientX;
+grande.ontouchend = e => {
+  const d = e.changedTouches[0].clientX-tocco;
+  if (Math.abs(d) > 50) mostra(indice+(d < 0 ? 1 : -1));
+};
+$("#usa").onclick = () => { conf.foto = FOTO[indice]; applica(); viewer.close(); vai(0); };
+
+menu.onclick = e => {
+  const {g,v} = e.target.dataset;
+  if (g) { conf[g] = v; applica(); }
+  else if (e.target === menu && e.offsetX < 0) menu.close();
+};
+menu.oninput = e => { if (e.target.dataset.k) { conf[e.target.dataset.k] = e.target.value; applica(); } };
+$("#optData").onchange = e => { conf.data = e.target.checked; applica(); };
+$("#optTick").onchange = e => { conf.tick = e.target.checked; applica(); };
+$("#optFrase").oninput = e => {
+  conf.frase = e.target.value || "Orologges!";
+  $("#sciaTesto").textContent = `${conf.frase} ${conf.frase}`;
+};
+$("#optFrase").onchange = () => salvaConf();
+
+$("#apri").onclick = () => menu.showModal();
+$("#chiudi").onclick = () => menu.close();
+$("#tema").onclick = () => { conf.lancetta = ""; applica(); };
+$("#reset").onclick = () => {
+  conf = {...base}; applica(false);
+  try { localStorage.removeItem("orologges"); } catch (e) {}
+  menu.close(); vai(0);
+};
+
+// SCHERMO INTERO
+let blocco;
+$("#schermo").onclick = async () => {
+  menu.close(); scrollTo({top:0, behavior:"instant"}); document.body.classList.add("solo");
+  try { await document.documentElement.requestFullscreen(); } catch (e) {}
+  try { blocco = await navigator.wakeLock.request("screen"); } catch (e) {}
+};
+function esci() {
+  document.body.classList.remove("solo");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (blocco) blocco.release().catch(() => {});
+  blocco = null;
+}
+$("#esci").onclick = esci;
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) esci(); });
+addEventListener("keydown", e => { if (e.key === "Escape") esci(); });
+
+// INDICE, TEMA, CONDIVISIONE
+$("#indice nav").onclick = e => { if (e.target.tagName === "A") $("#indice").open = false; };
+$("#luceBuio").onclick = () => { conf.stile = conf.stile === "minimal" ? "elegante" : "minimal"; applica(); };
+$("#condividi").onclick = async e => {
+  const bottone = e.currentTarget, url = location.href.split("#")[0];
+  try {
+    if (navigator.share) await navigator.share({title:"Orologges", url});
+    else { await navigator.clipboard.writeText(url); bottone.textContent = "Link copiato"; }
+  } catch (err) {
+    if (err.name !== "AbortError") bottone.textContent = "Copia l’indirizzo dalla barra";
+  }
+};
+$("#anno").textContent = new Date().getFullYear();
+
+// MOVIMENTO, LANCETTE E CHECK SVEGLIA
+let mx = 0, my = 0, x = 0, y = 0, sy = scrollY;
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5;
+});
+let minuto = Math.floor(Date.now()/60000);
+setInterval(() => {
+  const n = new Date(), m = Math.floor(Date.now()/60000);
+  if (m !== minuto) {
+    minuto = m; aggiornaDatario();
+    const hhmm = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`;
+    if (conf.alarmOn && hhmm === conf.alarmTime && ultimoAllarme !== hhmm) {
+      ultimoAllarme = hhmm;
+      lanciaAvviso(`Sveglia delle ${hhmm}!`);
+    } else if (n.getSeconds() < 3) {
+      festa();
+    }
+  }
+}, 250);
+
+(function tic() {
+  const n = new Date(), sec = n.getSeconds();
+  if (sec !== lastSec) {
+    lastSec = sec; suonaTick();
+    $("#manca").textContent = (60 - sec) + "s";
+  }
+  const s = sec + (conf.moto === "scatti" || calmo.matches ? 0 : n.getMilliseconds()/1000);
+  const m = n.getMinutes()+sec/60, h = n.getHours()%12+m/60;
+  for (const [id,g] of [["#h",h*30],["#m",m*6],["#s",s*6]]) $(id).setAttribute("transform",`rotate(${g} 100 100)`);
+  if (!calmo.matches) {
+    x += (mx-x)*.06; y += (my-y)*.06; sy += (scrollY-sy)*.09;
+    $(".tilt").style.transform = `rotateY(${x*28}deg) rotateX(${-y*28}deg)`;
+    $(".vetro").style.setProperty("--gx", 40+x*90+"%");
+    $(".vetro").style.setProperty("--gy", 30+y*90+"%");
+    const solo = document.body.classList.contains("solo");
+    wrap.style.translate = `0 ${solo ? 0 : Math.min(sy*.1, 64)}px`;
+    $(".hero-top").style.translate = `0 ${solo ? 0 : Math.max(sy*-.08, -48)}px`;
+    tutti(".nastro span").forEach((e,i) => e.style.translate = `${i ? sy*.45-innerWidth*.55 : -sy*.45}px 0`);
+  }
+  requestAnimationFrame(tic);
+})();
+applica(false);
+</script>
+</body>
+</html>
