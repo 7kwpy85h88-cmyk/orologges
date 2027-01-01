@@ -2,18 +2,18 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Orologges | L’orologio dell’amicizia</title>
-<meta name="description" content="Un orologio personalizzabile che festeggia ogni minuto, con la nostra galleria fotografica.">
+<meta name="description" content="Un orologio personalizzabile che festeggia ogni minuto, con meteo, timer, sveglia e galleria.">
 <meta property="og:title" content="Orologges">
 <meta property="og:description" content="L’orologio che festeggia ogni minuto.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 html:has(dialog[open]){overflow:hidden}
 body{--carta:#0f0e0c;--ink:#ece6da;--acc:#d8663f;--m1:#f3ead8;--m2:#5d5243;--glow:#d8a15f30;--e:cubic-bezier(.16,1,.3,1);
@@ -26,21 +26,23 @@ body[data-stile=sport]{--carta:#e3b21c;--ink:#111110;--acc:#8f160c;--m1:#777a7d;
 body[data-stile=rosa]{--carta:#e7d0c8;--ink:#3b211e;--acc:#8d3a33;--m1:#ffe3d8;--m2:#9b5d50;--glow:#fff3ec}
 body[data-stile=galassia]{--carta:#090c1c;--ink:#e5e6f5;--acc:#d8bd78;--m1:#a9b8ee;--m2:#171d40;--glow:#6b4dff48}
 body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-button,input{font:inherit;color:inherit;accent-color:var(--acc)}
+button,input,select{font:inherit;color:inherit;accent-color:var(--acc)}
 button{background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 [hidden]{display:none!important}
 
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:76px 6vw 44px;isolation:isolate}
-h1{font:400 clamp(4rem,19vw,15rem)/.8 "Bodoni Moda",serif;letter-spacing:-.065em;animation:fuoco 1.6s var(--e) both}
-h1 i{display:block;padding-left:.75em}
-.sotto{max-width:17em;margin:24px 0;font-size:1.15rem}
-.nastro{position:absolute;left:0;top:40%;z-index:-1;font:800 26vw/.9 Archivo,sans-serif;font-stretch:62%;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:calc(68px + env(safe-area-inset-top)) 5vw 32px;isolation:isolate}
+h1{font:400 clamp(3.4rem,18vw,14rem)/.82 "Bodoni Moda",serif;letter-spacing:-.06em;animation:fuoco 1.5s var(--e) both}
+h1 i{display:block;padding-left:.65em}
+.sotto{max-width:19em;margin:16px 0 8px;font-size:1.02rem;opacity:.9}
+.countdown{font-size:.78rem;opacity:.72;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.countdown b{color:var(--acc);font-variant-numeric:tabular-nums;font-size:.92rem}
+.nastro{position:absolute;left:0;top:38%;z-index:-1;font:800 26vw/.9 Archivo,sans-serif;font-stretch:62%;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 20%,transparent);pointer-events:none}
 .nastro span{display:block}
-.wrap{--size:calc(min(76vw,44svh)*var(--scala,1));width:var(--size);aspect-ratio:1;align-self:flex-end;position:relative;perspective:900px;margin-bottom:30px;animation:fuoco 1.8s .15s var(--e) both}
+.wrap{--size:calc(min(74vw,42svh)*var(--scala,1));width:var(--size);aspect-ratio:1;align-self:center;position:relative;perspective:900px;margin:20px 0 24px;animation:fuoco 1.7s .15s var(--e) both}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d}
-.clock{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;background:conic-gradient(from 30deg,var(--m1),var(--m2),var(--m1),var(--m2),var(--m1),var(--m2),var(--m1));box-shadow:0 2px 0 var(--m2),0 5px 0 var(--m2),0 8px 0 var(--m2),0 11px 0 #0008,0 40px 45px -15px #000a,0 0 70px var(--glow)}
+.clock{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;background:conic-gradient(from 30deg,var(--m1),var(--m2),var(--m1),var(--m2),var(--m1),var(--m2),var(--m1));box-shadow:0 2px 0 var(--m2),0 5px 0 var(--m2),0 8px 0 var(--m2),0 11px 0 #0008,0 32px 40px -15px #000a,0 0 65px var(--glow)}
 .clock::before{content:"";position:absolute;inset:3%;border-radius:inherit;background:repeating-conic-gradient(var(--carta) 0 .5deg,transparent .5deg 2deg);-webkit-mask:radial-gradient(closest-side,transparent 91%,#000 92%);mask:radial-gradient(closest-side,transparent 91%,#000 92%)}
 .face{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:#111;border:4px solid #11110f;transform:translateZ(14px);box-shadow:0 0 0 1px var(--m1)}
 [data-stile=tech] .clock{border-radius:26%}[data-stile=tech] .face{border-radius:22%}
@@ -49,22 +51,57 @@ h1 i{display:block;padding-left:.75em}
 .dial{object-fit:cover;filter:brightness(var(--luce,1)) saturate(var(--colore,1))}
 [data-stile=vintage] .dial{filter:sepia(.65) brightness(var(--luce,1)) saturate(var(--colore,1))}
 .vetro{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#fff6,#fff1 22%,transparent 45%);box-shadow:inset 0 0 28px #000b,inset 0 2px 1px #fff7}
+#datario{position:absolute;right:17%;top:50%;transform:translateY(-50%);background:#f7f3e8ee;color:#111;font:700 clamp(9px,2.2vw,13px)/1 Archivo,sans-serif;padding:4px 6px;border-radius:3px;border:1px solid #0005;box-shadow:inset 0 1px 3px #0005;letter-spacing:.03em;pointer-events:none;z-index:2;text-transform:uppercase}
 #tacche line{stroke:#fff;stroke-width:.4;opacity:.7}#tacche .o{stroke-width:2.4;opacity:1}
 #numeri text{fill:#fff;font:500 14px "Bodoni Moda",serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#0009;stroke-width:2px}
 .lancette{filter:drop-shadow(1px 3px 2px #000a)}
 .chiara{fill:#f7f3e8;stroke:#222;stroke-width:.5}
 .tinta{fill:var(--lancetta,var(--acc));stroke:var(--lancetta,var(--acc))}
-.comandi{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;animation:fuoco 1.6s .3s var(--e) both}
-.voce{padding:10px 0;border-bottom:1px solid;transition:letter-spacing .6s var(--e),color .3s}
-.voce:hover{letter-spacing:.06em;color:var(--acc)}.voce.active{color:var(--acc)}
-#giu{padding:13px 24px;border:0;border-radius:30px;background:var(--ink);color:var(--carta)}
-#stato{position:absolute;bottom:10px;left:6vw;color:var(--acc);font:italic 1rem "Bodoni Moda",serif}
-@keyframes fuoco{from{opacity:0;filter:blur(18px);transform:translate(-4vw,50px)}}
 
-.gallery{max-width:1300px;margin:auto;padding:18vh 5vw 40px}
-h2{font:italic 400 clamp(3rem,11vw,8rem)/.95 "Bodoni Moda",serif;letter-spacing:-.04em}
-.gallery>p{margin:20px 0 6vh}
-#cerca{display:block;width:100%;padding:12px 0;margin-bottom:9vh;background:none;border:0;border-bottom:1px solid #8888}
+.comandi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;animation:fuoco 1.5s .25s var(--e) both}
+.btn-pill{min-height:46px;padding:10px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,var(--carta) 75%,transparent);font-size:.92rem;font-weight:500;text-align:center;transition:transform .2s,border-color .2s,color .2s}
+.btn-pill:active{transform:scale(.96)}
+.btn-pill.primario{background:var(--ink);color:var(--carta);border-color:var(--ink)}
+.btn-pill.active{border-color:var(--acc);color:var(--acc)}
+#stato{position:absolute;bottom:6px;left:5vw;color:var(--acc);font:italic .95rem "Bodoni Moda",serif}
+@keyframes fuoco{from{opacity:0;filter:blur(16px);transform:translateY(36px)}}
+
+/* SEZIONE STRUMENTI (MOBILE FIRST) */
+.strumenti{max-width:780px;margin:auto;padding:10vh 5vw 4vh}
+.strumenti h2{font:italic 400 clamp(2.6rem,11vw,5.5rem)/.95 "Bodoni Moda",serif;letter-spacing:-.04em;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.tab{padding:11px 6px;border-radius:999px;font-size:.86rem;font-weight:600;transition:background .25s,color .25s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--carta)}
+.pannello{background:color-mix(in srgb,var(--carta) 70%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:22px;padding:24px 20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.big-num{font:700 clamp(2.6rem,13vw,4rem)/1 Archivo,monospace;font-variant-numeric:tabular-nums;text-align:center;margin:14px 0 18px}
+.row-btn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.row-btn button{flex:1 1 90px;min-height:46px;padding:10px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);font-weight:500}
+.row-btn button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+.preset{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.preset button{min-height:40px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:.85rem;font-weight:600}
+.input-inline{display:flex;gap:8px;margin-top:12px;align-items:center}
+.input-inline input{flex:1;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);text-align:center}
+.meteo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.meteo-temp{font:700 clamp(2.8rem,14vw,4.2rem)/1 Archivo,sans-serif}
+.meteo-ico{font-size:2.8rem}
+.meteo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}
+.meteo-stat{padding:12px 6px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:.82rem}
+.meteo-stat b{display:block;font-size:1rem;margin-top:2px;color:var(--acc)}
+.citta-bar{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.citta-bar button{flex:1 1 80px;min-height:38px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);font-size:.8rem}
+.citta-bar button.active{border-color:var(--acc);color:var(--acc)}
+.sveglia-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:12px}
+.sveglia-row input[type=time]{font-size:1.4rem;font-weight:700;background:none;border:0;color:var(--ink);padding:4px}
+.switch{width:52px;height:30px;border-radius:999px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;transition:background .25s;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--carta);transition:transform .25s}
+.switch[aria-pressed=true]{background:var(--acc)}
+.switch[aria-pressed=true]::after{transform:translateX(22px)}
+
+/* GALLERIA */
+.gallery{max-width:1300px;margin:auto;padding:12vh 5vw 40px}
+h2{font:italic 400 clamp(2.8rem,11vw,8rem)/.95 "Bodoni Moda",serif;letter-spacing:-.04em}
+.gallery>p{margin:16px 0 4vh}
+#cerca{width:100%;padding:12px 0;margin-bottom:7vh;background:none;border:0;border-bottom:1px solid #8888;font-size:1rem}
 .flusso{display:flex;flex-direction:column}
 .foto{position:relative;line-height:0;margin-bottom:36px}
 .foto span{display:block;overflow:hidden;opacity:0;filter:blur(16px);transform:translate(var(--da,-8vw),70px);transition:opacity 1.2s var(--e),filter 1.2s var(--e),transform 1.4s var(--e)}
@@ -73,41 +110,48 @@ h2{font:italic 400 clamp(3rem,11vw,8rem)/.95 "Bodoni Moda",serif;letter-spacing:
 .foto:hover img{transform:translate(var(--x,0),var(--y,0)) scale(1.11)}
 .foto small{position:absolute;bottom:-28px;left:0;line-height:1.5;font:italic 1rem "Bodoni Moda",serif}
 .foto.scelta small::after{content:" · nel quadrante";color:var(--acc)}
-.foto:nth-child(1){width:82%}
-.foto:nth-child(2){width:54%;align-self:flex-end;margin-top:-9vh;--da:12vw;z-index:2}
-.foto:nth-child(3){width:64%;margin-top:4vh;margin-left:5%}
-.foto:nth-child(4){width:46%;align-self:flex-end;margin-top:-3vh;--da:10vw;z-index:2}
-.foto:nth-child(5){width:100%;margin-top:14vh}
-.foto:nth-child(6){width:58%;margin-left:30%;margin-top:-8vh;z-index:2}
+.foto:nth-child(1){width:88%}
+.foto:nth-child(2){width:62%;align-self:flex-end;margin-top:-6vh;--da:12vw;z-index:2}
+.foto:nth-child(3){width:70%;margin-top:4vh;margin-left:3%}
+.foto:nth-child(4){width:54%;align-self:flex-end;margin-top:-2vh;--da:10vw;z-index:2}
+.foto:nth-child(5){width:100%;margin-top:10vh}
+.foto:nth-child(6){width:66%;margin-left:24%;margin-top:-6vh;z-index:2}
 
 .extra{max-width:760px;margin:auto;padding:0 24px 90px}
-.extra section{padding-top:14vh}
-.extra h2{margin-bottom:24px}
-.extra li{margin:0 0 16px 1.2em}
+.extra section{padding-top:12vh}
+.extra h2{margin-bottom:20px}
+.extra li{margin:0 0 14px 1.2em}
 .extra details{border-bottom:1px solid #8886;padding:16px 0}
 .extra summary{cursor:pointer}
-.extra footer{margin-top:14vh;border-top:1px solid;padding-top:20px}
+.extra footer{margin-top:12vh;border-top:1px solid;padding-top:20px}
 .extra footer a{margin-right:16px}
 
-#apri,#indice summary{padding:8px 16px;border-radius:30px;border:1px solid #8886;background:var(--carta);cursor:pointer}
-#apri,#indice{position:fixed;z-index:10;top:max(14px,env(safe-area-inset-top))}
-#apri{right:16px}#indice{left:16px}
-#indice nav{display:grid;margin-top:8px;padding:8px 16px;border-radius:12px;background:var(--carta);border:1px solid #8886}
-#indice a,#indice button{padding:9px 0;text-align:left;text-decoration:none}
-#inCima{position:fixed;z-index:10;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--carta)}
+#apri,#indice summary{padding:9px 16px;border-radius:30px;border:1px solid #8886;background:color-mix(in srgb,var(--carta) 85%,transparent);backdrop-filter:blur(12px);cursor:pointer;font-size:.9rem}
+#apri,#indice{position:fixed;z-index:10;top:max(12px,env(safe-area-inset-top))}
+#apri{right:14px}#indice{left:14px}
+#indice nav{display:grid;margin-top:8px;padding:8px 16px;border-radius:14px;background:var(--carta);border:1px solid #8886;min-width:170px}
+#indice a,#indice button{padding:10px 0;text-align:left;text-decoration:none}
+#inCima{position:fixed;z-index:10;right:14px;bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--carta);box-shadow:0 8px 20px #0006}
+
+/* BANNER SVEGLIA / TIMER */
+#avvisoBar{position:fixed;z-index:30;left:14px;right:14px;bottom:max(18px,env(safe-area-inset-bottom));background:var(--acc);color:#fff;padding:16px 20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px #0009;animation:scivolaSu .4s var(--e)}
+#avvisoBar button{background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:700;flex-shrink:0}
+@keyframes scivolaSu{from{opacity:0;transform:translateY(30px)}}
 
 dialog{border:0;color:var(--ink)}
-#menu{margin:10px 10px auto auto;width:min(90vw,370px);max-height:calc(100dvh - 20px);overflow:auto;padding:26px;border-radius:14px;background:color-mix(in srgb,var(--carta) 72%,transparent);border:1px solid #8884;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
-#menu::backdrop{background:#0003}
-#menu[open]{animation:scivola .7s var(--e)}
+#menu{margin:10px 10px auto auto;width:min(92vw,380px);max-height:calc(100dvh - 20px);overflow:auto;padding:24px;border-radius:18px;background:color-mix(in srgb,var(--carta) 84%,transparent);border:1px solid #8884;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+#menu::backdrop{background:#0004}
+#menu[open]{animation:scivola .6s var(--e)}
 @keyframes scivola{from{opacity:0;transform:translateX(60px);filter:blur(10px)}}
-.riga{display:flex;justify-content:space-between}
-.gruppo{margin:20px 0}.gruppo p{opacity:.7;font-size:.85rem}
-.gruppo button{padding:5px 0;margin-right:14px;border-bottom:1px solid transparent}
+.riga{display:flex;justify-content:space-between;align-items:center}
+.gruppo{margin:16px 0}.gruppo p{opacity:.7;font-size:.84rem;margin-bottom:4px}
+.gruppo button{padding:6px 0;margin-right:14px;border-bottom:1px solid transparent}
 .gruppo button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-#menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
-input[type=range]{width:55%}input[type=color]{width:34px;height:34px;border:0;background:none}
-#schermo{display:block;margin:12px 0}
+#menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0}
+input[type=range]{width:52%}input[type=color]{width:34px;height:34px;border:0;background:none}
+#menu input[type=text]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #8886;background:color-mix(in srgb,var(--carta) 60%,transparent);margin-top:4px}
+#menu input[type=checkbox]{width:20px;height:20px}
+#schermo,#reset{display:inline-block;margin:12px 16px 0 0;border-bottom:1px solid;padding:6px 0}
 #viewer{width:100%;height:100dvh;max-width:100%;max-height:100dvh;padding:18px;background:var(--carta)}
 #viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
 #viewer img{width:100%;height:100%;object-fit:contain}
@@ -119,13 +163,18 @@ input[type=range]{width:55%}input[type=color]{width:34px;height:34px;border:0;ba
 .scia{left:0;top:32%;font:italic 700 38vw/1 "Bodoni Moda",serif;white-space:nowrap;text-shadow:0 0 40px var(--acc)}
 .p{position:fixed;z-index:16;width:3px;height:3px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc);pointer-events:none}
 
-#esci{position:fixed;z-index:10;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);opacity:.6;border-bottom:1px solid;display:none}
-body.solo :is(h1,.sotto,.nastro,.comandi,.gallery,.extra,#apri,#indice,#inCima){display:none}
+#esci{position:fixed;z-index:10;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);opacity:.7;border-bottom:1px solid;display:none}
+body.solo :is(h1,.sotto,.countdown,.nastro,.comandi,.strumenti,.gallery,.extra,#apri,#indice,#inCima){display:none}
 body.solo .hero{justify-content:center;align-items:center;height:100dvh;min-height:0;padding:20px}
-body.solo .wrap{--size:calc(min(78vw,76dvh)*var(--scala,1));align-self:center;margin:0}
+body.solo .wrap{--size:calc(min(80vw,74dvh)*var(--scala,1));align-self:center;margin:0}
 body.solo #esci{display:block}
 
-@media(min-width:800px){.wrap{--size:calc(min(40vw,62svh)*var(--scala,1));margin-top:-20vh;margin-right:4vw}#inCima{display:none}}
+@media(min-width:800px){
+  .wrap{--size:calc(min(38vw,58svh)*var(--scala,1));align-self:flex-end;margin-top:-18vh;margin-right:4vw}
+  .comandi{display:flex;flex-wrap:wrap;width:auto}
+  .btn-pill{min-height:auto;padding:11px 20px}
+  #inCima{display:none}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.foto span{opacity:1;filter:none;transform:none}}
 </style>
 </head>
@@ -134,36 +183,113 @@ body.solo #esci{display:block}
 <details id="indice">
   <summary>Indice</summary>
   <nav aria-label="Principale">
-    <a href="#galleria">Galleria</a><a href="#come">Come funziona</a><a href="#progetto">Il progetto</a><a href="#faq">Domande</a>
+    <a href="#strumenti">Strumenti</a>
+    <a href="#galleria">Galleria</a>
+    <a href="#come">Come funziona</a>
+    <a href="#faq">Domande</a>
     <button type="button" id="luceBuio">Chiaro / scuro</button>
     <button type="button" id="condividi">Condividi il sito</button>
   </nav>
 </details>
 
 <header class="hero">
-  <div><h1>Oro<i>logges</i></h1>
-  <p class="sotto">Un orologio che fa festa a ogni minuto. Scegli tu volto e stile.</p></div>
+  <div>
+    <h1>Oro<i>logges</i></h1>
+    <p class="sotto">Un orologio che fa festa a ogni minuto. Con meteo, timer, sveglia e cronometro.</p>
+    <p class="countdown">Prossima festa tra <b id="manca">60s</b></p>
+  </div>
   <div class="nastro" aria-hidden="true"><span>Orologges Orologges Orologges</span><span>Il tempo di un amico, il tempo</span></div>
   <div class="wrap"><div class="tilt"><div class="clock"><div class="face">
     <img src="./45c536cd-e232-4806-968c-f989db3fdb74.jpeg" alt="Quadrante" class="dial">
+    <div id="datario" hidden></div>
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <g id="tacche"></g><g id="numeri"></g>
       <g class="lancette">
-        <g id="h"><path class="chiara" d="M96 122L97 104L94 80L100 46L106 80L103 104L104 122Z"/></g>
-        <g id="m"><path class="chiara" d="M97 128L98.5 104L96.8 84L100 13L103.2 84L101.5 104L103 128Z"/></g>
-        <g id="s" class="tinta"><path stroke-width="1" d="M100 130V8"/><circle cx="100" cy="124" r="6"/><circle cx="100" cy="30" r="3"/></g>
+        <g id="h"></g>
+        <g id="m"></g>
+        <g id="s" class="tinta"></g>
         <circle class="tinta" cx="100" cy="100" r="6"/><circle class="chiara" cx="100" cy="100" r="2"/>
       </g>
     </svg>
     <div class="vetro"></div>
   </div></div></div></div>
   <div class="comandi">
-    <button type="button" class="voce" id="giu">Vai alla galleria</button>
-    <button type="button" class="voce" id="audio">Attiva audio</button>
-    <button type="button" class="voce" id="test">Test Orologges</button>
+    <button type="button" class="btn-pill primario" id="btnStrumenti">Strumenti</button>
+    <button type="button" class="btn-pill" id="audio">Attiva audio</button>
+    <button type="button" class="btn-pill" id="test">Test festa</button>
+    <button type="button" class="btn-pill" id="giu">Galleria</button>
   </div>
   <div id="stato" role="status"></div>
 </header>
+
+<section class="strumenti" id="strumenti">
+  <h2>Strumenti</h2>
+  <div class="tabs" role="tablist" aria-label="Strumenti orologio">
+    <button type="button" class="tab" role="tab" data-tab="meteo" aria-selected="true">Meteo</button>
+    <button type="button" class="tab" role="tab" data-tab="timer" aria-selected="false">Timer</button>
+    <button type="button" class="tab" role="tab" data-tab="sveglia" aria-selected="false">Sveglia</button>
+    <button type="button" class="tab" role="tab" data-tab="crono" aria-selected="false">Crono</button>
+  </div>
+
+  <!-- METEO -->
+  <div class="pannello" id="pan-meteo">
+    <div class="meteo-head">
+      <div>
+        <div id="meteoCitta" style="font-size:.9rem;opacity:.75">Alassio</div>
+        <div class="meteo-temp" id="meteoTemp">--°</div>
+        <div id="meteoDesc" style="font-size:.95rem;margin-top:4px">Caricamento…</div>
+      </div>
+      <div class="meteo-ico" id="meteoIco">⛅</div>
+    </div>
+    <div class="meteo-grid">
+      <div class="meteo-stat">Vento<b id="meteoVento">--</b></div>
+      <div class="meteo-stat">Umidità<b id="meteoUmid">--</b></div>
+      <div class="meteo-stat">Percepita<b id="meteoPerc">--</b></div>
+    </div>
+    <div class="citta-bar">
+      <button type="button" data-lat="44.0067" data-lon="8.1726" data-nome="Alassio" class="active">Alassio</button>
+      <button type="button" data-lat="45.0703" data-lon="7.6869" data-nome="Torino">Torino</button>
+      <button type="button" id="btnGps">📍 Usa GPS</button>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="pannello" id="pan-timer" hidden>
+    <div class="preset">
+      <button type="button" data-min="1">1 min</button>
+      <button type="button" data-min="5">5 min</button>
+      <button type="button" data-min="10">10 min</button>
+      <button type="button" data-min="30">30 min</button>
+    </div>
+    <div class="big-num" id="timerDisplay">05:00</div>
+    <div class="row-btn">
+      <button type="button" class="main" id="timerStart">Avvia</button>
+      <button type="button" id="timerReset">Reset</button>
+    </div>
+    <div class="input-inline">
+      <input type="number" id="timerInput" min="1" max="180" value="5" aria-label="Minuti timer">
+      <button type="button" class="btn-pill" id="timerImposta" style="flex:0 0 auto;padding:0 18px">Imposta min</button>
+    </div>
+  </div>
+
+  <!-- SVEGLIA -->
+  <div class="pannello" id="pan-sveglia" hidden>
+    <div class="sveglia-row">
+      <input type="time" id="alarmTime" value="07:30" aria-label="Orario sveglia">
+      <button type="button" class="switch" id="alarmToggle" aria-pressed="false" aria-label="Attiva sveglia"></button>
+    </div>
+    <p id="alarmStato" style="font-size:.9rem;opacity:.8;text-align:center">Sveglia disattivata. Tieni la pagina aperta per farla suonare.</p>
+  </div>
+
+  <!-- CRONOMETRO -->
+  <div class="pannello" id="pan-crono" hidden>
+    <div class="big-num" id="cronoTime">00:00.00</div>
+    <div class="row-btn">
+      <button type="button" class="main" id="cronoStart">Avvia</button>
+      <button type="button" id="cronoReset">Reset</button>
+    </div>
+  </div>
+</section>
 
 <main class="gallery" id="galleria">
   <h2>La galleria</h2>
@@ -171,36 +297,38 @@ body.solo #esci{display:block}
   <input type="search" id="cerca" placeholder="Cerca una foto" aria-label="Cerca una foto">
   <p id="vuoto" hidden>Nessuna foto trovata. Prova con un altro titolo.</p>
   <div class="flusso"></div>
-  <button type="button" class="voce" id="su">Torna all’orologio</button>
+  <button type="button" class="btn-pill" id="su" style="margin-top:20px">Torna all’orologio</button>
 </main>
 
 <div class="extra">
   <section id="come"><h2>Come funziona</h2>
     <ol>
-      <li>Guarda l’ora: a ogni nuovo minuto parte “Orologges!”.</li>
-      <li>Scegli una foto dalla galleria e mettila nel quadrante.</li>
-      <li>Apri “Personalizza” per cambiare stile, numeri e lancette.</li>
+      <li>Guarda l’ora: a ogni nuovo minuto parte la tua festa personalizzata.</li>
+      <li>Usa la sezione <b>Strumenti</b> per meteo in tempo reale, timer, sveglia e cronometro.</li>
+      <li>Scegli una foto dalla galleria per metterla nel quadrante.</li>
+      <li>Apri “Personalizza” per cambiare stile, lancette, datario e frase vocale.</li>
     </ol>
   </section>
-  <section id="progetto"><h2>Il progetto</h2>
-    <p>Orologges nasce tra amici: un orologio, le nostre facce e un po’ di festa.</p>
-  </section>
   <section id="faq"><h2>Domande</h2>
-    <details><summary>Perché non sento l’audio?</summary><p>Premi “Attiva audio” e controlla il volume.</p></details>
+    <details><summary>Perché non sento l’audio?</summary><p>Premi “Attiva audio” e alza il volume del telefono. Su iPhone controlla che non sia attivo il silenzioso laterale.</p></details>
+    <details><summary>La sveglia suona a schermo spento?</summary><p>No, per limiti del browser la pagina deve restare aperta. Puoi usare “Schermo intero” per tenerlo acceso.</p></details>
     <details><summary>Le mie scelte vengono salvate?</summary><p>Sì, in questo browser.</p></details>
     <details><summary>Come torno all’inizio?</summary><p>In “Personalizza” scegli “Ripristina tutto”.</p></details>
-    <details><summary>Funziona sul telefono?</summary><p>Sì. L’inclinazione 3D richiede il mouse.</p></details>
-    <details><summary>Suona a pagina chiusa?</summary><p>No, la pagina deve restare aperta.</p></details>
   </section>
   <footer>
-    <a href="#galleria">Galleria</a><a href="#come">Come funziona</a><a href="#faq">Domande</a>
+    <a href="#strumenti">Strumenti</a><a href="#galleria">Galleria</a><a href="#faq">Domande</a>
     <p>© <span id="anno"></span> Orologges. Ultimo aggiornamento: 1 gennaio 2027.</p>
   </footer>
 </div>
 
+<div id="avvisoBar" hidden>
+  <span id="avvisoTesto">Tempo scaduto!</span>
+  <button type="button" id="avvisoStop">Ferma</button>
+</div>
+
 <button type="button" id="inCima" aria-label="Torna su" hidden>↑</button>
 <button type="button" id="esci">Esci da schermo intero</button>
-<div class="lampo"></div><div class="scia" aria-hidden="true">Orologges! Orologges!</div>
+<div class="lampo"></div><div class="scia" id="sciaTesto" aria-hidden="true">Orologges! Orologges!</div>
 
 <dialog id="viewer" aria-label="Foto ingrandita">
   <nav><span id="conta"></span><button type="button" id="chiudiFoto">Chiudi</button></nav>
@@ -212,12 +340,20 @@ body.solo #esci{display:block}
   <div class="riga"><b>Su misura</b><button type="button" id="chiudi">Chiudi</button></div>
   <div id="gruppi"></div>
   <label>Colore secondi<input type="color" data-k="lancetta"></label>
-  <button type="button" id="tema">Usa il colore dello stile</button>
+  <button type="button" id="tema" style="font-size:.85rem;opacity:.8;margin-bottom:8px;border-bottom:1px solid #8886">Usa il colore dello stile</button>
+  <label>Mostra data sul quadrante<input type="checkbox" id="optData"></label>
+  <label>Suono tic-tac (con audio attivo)<input type="checkbox" id="optTick"></label>
+  <div style="margin:14px 0">
+    <p style="opacity:.7;font-size:.85rem">Frase della festa (audio & scia)</p>
+    <input type="text" id="optFrase" maxlength="32" placeholder="Orologges!">
+  </div>
   <label>Grandezza<input type="range" data-k="scala" min=".7" max="1.1" step=".05"></label>
   <label>Luminosità<input type="range" data-k="luce" min=".5" max="1.4" step=".05"></label>
   <label>Colore foto<input type="range" data-k="colore" min="0" max="2" step=".1"></label>
-  <button type="button" class="voce" id="schermo">Schermo intero</button>
-  <button type="button" class="voce" id="reset">Ripristina tutto</button>
+  <div>
+    <button type="button" id="schermo">Schermo intero</button>
+    <button type="button" id="reset">Ripristina tutto</button>
+  </div>
 </dialog>
 
 <script>
@@ -228,16 +364,42 @@ const TITOLI = ["Tavola 1","Tavola 2","Tavola 3","Tavola 4","Tavola 5","Tavola 6
 const $ = s => document.querySelector(s), tutti = s => document.querySelectorAll(s);
 const dial = $(".dial"), menu = $("#menu"), viewer = $("#viewer"), stato = $("#stato"), wrap = $(".wrap");
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
-const base = {stile:"elegante",numeri:"no",moto:"fluida",lancetta:"",scala:"1",luce:"1",colore:"1",foto:dial.getAttribute("src")};
+const base = {
+  stile:"elegante", numeri:"no", moto:"fluida", forma:"classiche",
+  lancetta:"", scala:"1", luce:"1", colore:"1",
+  data:false, tick:false, frase:"Orologges!",
+  alarmTime:"07:30", alarmOn:false,
+  foto:dial.getAttribute("src")
+};
 let conf = {...base};
 try { conf = {...base, ...JSON.parse(localStorage.getItem("orologges"))}; } catch (e) {}
 if (![base.foto, ...FOTO].includes(conf.foto)) conf.foto = base.foto;
+
+// FORME LANCETTE SVG
+const FORME = {
+  classiche: {
+    h: `<path class="chiara" d="M96 122L97 104L94 80L100 46L106 80L103 104L104 122Z"/>`,
+    m: `<path class="chiara" d="M97 128L98.5 104L96.8 84L100 13L103.2 84L101.5 104L103 128Z"/>`,
+    s: `<path stroke-width="1" d="M100 130V8"/><circle cx="100" cy="124" r="6"/><circle cx="100" cy="30" r="3"/>`
+  },
+  sottili: {
+    h: `<rect class="chiara" x="98.4" y="48" width="3.2" height="62" rx="1.6"/>`,
+    m: `<rect class="chiara" x="98.8" y="18" width="2.4" height="94" rx="1.2"/>`,
+    s: `<line stroke-width="0.9" x1="100" y1="126" x2="100" y2="10"/>`
+  },
+  sport: {
+    h: `<path class="chiara" d="M96 112L96.5 52L100 43L103.5 52L104 112Z"/><rect fill="var(--acc)" x="98.8" y="54" width="2.4" height="22"/>`,
+    m: `<path class="chiara" d="M96.8 118L97.4 24L100 12L102.6 24L103.2 118Z"/><rect fill="var(--acc)" x="99" y="28" width="2" height="32"/>`,
+    s: `<path stroke-width="1.4" d="M100 128V16"/><polygon points="100,10 96.5,24 103.5,24"/>`
+  }
+};
 
 // PERSONALIZZAZIONE
 const gruppi = {
   stile:["Stile",{elegante:"Elegante",tech:"Tech",minimal:"Minimal",neon:"Neon",vintage:"Vintage",sport:"Sportivo",rosa:"Oro rosa",galassia:"Galassia"}],
   numeri:["Numeri",{no:"Nessuno",arabi:"Arabi",romani:"Romani"}],
-  moto:["Secondi",{fluida:"Fluidi",scatti:"A scatti",nascosta:"Nascosti"}]
+  moto:["Secondi",{fluida:"Fluidi",scatti:"A scatti",nascosta:"Nascosti"}],
+  forma:["Lancette",{classiche:"Classiche",sottili:"Sottili",sport:"Sport"}]
 };
 $("#gruppi").innerHTML = Object.entries(gruppi).map(([k,[titolo,o]]) => `<div class="gruppo"><p>${titolo}</p>${Object.entries(o).map(([v,t]) => `<button type="button" data-g="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
 
@@ -247,6 +409,12 @@ $("#tacche").innerHTML = Array.from({length:120}, (_,i) => {
   return `<line class="${i%10 ? "" : "o"}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
 }).join("");
 
+function aggiornaDatario() {
+  const n = new Date();
+  const giorni = ["DOM","LUN","MAR","MER","GIO","VEN","SAB"];
+  $("#datario").textContent = `${giorni[n.getDay()]} ${n.getDate()}`;
+}
+
 function applica(salva = true) {
   const b = document.body;
   b.dataset.stile = conf.stile;
@@ -254,40 +422,133 @@ function applica(salva = true) {
   for (const k of ["scala","luce","colore"]) b.style.setProperty("--"+k, conf[k]);
   conf.lancetta ? b.style.setProperty("--lancetta", conf.lancetta) : b.style.removeProperty("--lancetta");
   $("#s").style.display = conf.moto === "nascosta" ? "none" : "";
+  const f = FORME[conf.forma] || FORME.classiche;
+  $("#h").innerHTML = f.h; $("#m").innerHTML = f.m; $("#s").innerHTML = f.s;
   const rom = "XII I II III IV V VI VII VIII IX X XI".split(" ");
   $("#numeri").innerHTML = conf.numeri === "no" ? "" : rom.map((r,i) => {
     const [x,y] = punto(i,12,72);
     return `<text x="${x}" y="${y}">${conf.numeri === "romani" ? r : i || 12}</text>`;
   }).join("");
+  $("#datario").hidden = !conf.data;
+  $("#optData").checked = !!conf.data;
+  $("#optTick").checked = !!conf.tick;
+  $("#optFrase").value = conf.frase || "Orologges!";
+  $("#sciaTesto").textContent = `${conf.frase || "Orologges!"} ${conf.frase || "Orologges!"}`;
+  $("#alarmTime").value = conf.alarmTime || "07:30";
+  $("#alarmToggle").setAttribute("aria-pressed", !!conf.alarmOn);
+  $("#alarmStato").textContent = conf.alarmOn ? `Sveglia attiva per le ${conf.alarmTime}` : "Sveglia disattivata. Tieni la pagina aperta per farla suonare.";
+  aggiornaDatario();
   tutti("[data-g]").forEach(e => e.setAttribute("aria-pressed", conf[e.dataset.g] === e.dataset.v));
   tutti("[data-k]").forEach(e => e.value = conf[e.dataset.k] || getComputedStyle(b).getPropertyValue("--acc").trim());
   tutti(".foto").forEach((e,i) => e.classList.toggle("scelta", FOTO[i] === conf.foto));
   if (salva) try { localStorage.setItem("orologges", JSON.stringify(conf)); } catch (e) {}
 }
 
-// AUDIO E FESTA
-let audioOn = false, ctx, timer;
-function parla() {
+// TABS STRUMENTI
+tutti(".tab").forEach(btn => btn.onclick = () => {
+  const id = btn.dataset.tab;
+  tutti(".tab").forEach(t => t.setAttribute("aria-selected", t === btn));
+  tutti(".pannello").forEach(p => p.hidden = p.id !== "pan-" + id);
+});
+
+// METEO (Open-Meteo, senza API key)
+const WMO = {
+  0:["Sereno","☀️"], 1:["Poco nuvoloso","🌤️"], 2:["Parzialmente nuvoloso","⛅"], 3:["Coperto","☁️"],
+  45:["Nebbia","🌫️"], 48:["Nebbia gelata","🌫️"],
+  51:["Pioggerella","🌦️"], 53:["Pioggerella","🌦️"], 55:["Pioggerella","🌦️"],
+  61:["Pioggia debole","🌧️"], 63:["Pioggia","🌧️"], 65:["Pioggia forte","🌧️"],
+  71:["Neve debole","❄️"], 73:["Neve","❄️"], 75:["Neve forte","❄️"],
+  80:["Rovesci","🌦️"], 81:["Rovesci","🌧️"], 82:["Rovesci forti","⛈️"],
+  95:["Temporale","⛈️"], 96:["Temporale","⛈️"], 99:["Temporale","⛈️"]
+};
+async function caricaMeteo(lat, lon, nome) {
+  $("#meteoCitta").textContent = nome;
+  $("#meteoDesc").textContent = "Aggiornamento…";
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`;
+    const r = await fetch(url);
+    const d = (await r.json()).current;
+    const [desc, ico] = WMO[d.weather_code] || ["Variabile","🌤️"];
+    $("#meteoTemp").textContent = Math.round(d.temperature_2m) + "°";
+    $("#meteoDesc").textContent = desc;
+    $("#meteoIco").textContent = ico;
+    $("#meteoVento").textContent = Math.round(d.wind_speed_10m) + " km/h";
+    $("#meteoUmid").textContent = d.relative_humidity_2m + "%";
+    $("#meteoPerc").textContent = Math.round(d.apparent_temperature) + "°";
+  } catch (e) {
+    $("#meteoDesc").textContent = "Connessione assente";
+  }
+}
+tutti(".citta-bar button[data-lat]").forEach(b => b.onclick = () => {
+  tutti(".citta-bar button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  caricaMeteo(b.dataset.lat, b.dataset.lon, b.dataset.nome);
+});
+$("#btnGps").onclick = () => {
+  if (!navigator.geolocation) return $("#meteoDesc").textContent = "GPS non supportato";
+  $("#meteoDesc").textContent = "Cerco posizione…";
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      tutti(".citta-bar button").forEach(x => x.classList.remove("active"));
+      $("#btnGps").classList.add("active");
+      caricaMeteo(pos.coords.latitude, pos.coords.longitude, "Posizione attuale");
+    },
+    () => $("#meteoDesc").textContent = "Permesso GPS negato"
+  );
+};
+caricaMeteo(44.0067, 8.1726, "Alassio");
+
+// AUDIO, SUONI E AVVISO RIPETUTO
+let audioOn = false, ctx, timer, lastSec = -1, avvisoLoop = null;
+function beep(freq = 880, dur = 0.18) {
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
-    [440,660].forEach((f,i) => {
-      const t = ctx.currentTime+i*.09, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle"; o.frequency.value = f;
-      g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.3);
-      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.31);
-    });
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.18, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + .02);
   } catch (e) {}
+}
+function suonaTick() {
+  if (!audioOn || !conf.tick) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = lastSec % 2 ? 1100 : 950;
+    g.gain.setValueAtTime(.025, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .028);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + .03);
+  } catch (e) {}
+}
+function parla(testoForzato) {
+  const txt = (testoForzato || conf.frase || "Orologges!").trim();
+  beep(440, 0.25); setTimeout(() => beep(660, 0.25), 90);
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("Orologges!");
+    const u = new SpeechSynthesisUtterance(txt);
     u.lang = "it-IT"; u.rate = .95; u.pitch = 1.2;
     speechSynthesis.speak(u);
-  } catch (e) { stato.textContent = "Voce non supportata qui, usato suono."; }
+  } catch (e) {}
 }
+function lanciaAvviso(msg) {
+  $("#avvisoTesto").textContent = msg;
+  $("#avvisoBar").hidden = false;
+  festa(true);
+  clearInterval(avvisoLoop);
+  avvisoLoop = setInterval(() => { beep(880, .2); setTimeout(() => beep(660, .2), 250); }, 1200);
+}
+$("#avvisoStop").onclick = () => {
+  clearInterval(avvisoLoop); avvisoLoop = null;
+  $("#avvisoBar").hidden = true;
+};
+
 function festa(forza) {
   clearTimeout(timer);
-  stato.textContent = "Orologges!";
+  stato.textContent = conf.frase || "Orologges!";
   if (audioOn || forza) parla();
   timer = setTimeout(() => stato.textContent = "", 2600);
   if (calmo.matches) return;
@@ -306,15 +567,80 @@ function festa(forza) {
     setTimeout(() => p.remove(), 2300);
   }
 }
-$("#audio").onclick = e => {
+$("#audio").onclick = () => {
   audioOn = !audioOn;
-  e.currentTarget.classList.toggle("active", audioOn);
-  e.currentTarget.textContent = audioOn ? "Audio attivo" : "Audio disattivo";
+  $("#audio").classList.toggle("active", audioOn);
+  $("#audio").textContent = audioOn ? "Audio attivo" : "Attiva audio";
   if (audioOn) parla();
 };
 $("#test").onclick = () => festa(true);
 
+// TIMER
+let tSec = 300, tTot = 300, tRun = false, tInt = null;
+function drawTimer() {
+  const m = Math.floor(tSec / 60), s = tSec % 60;
+  $("#timerDisplay").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+tutti(".preset button").forEach(b => b.onclick = () => {
+  tRun = false; clearInterval(tInt); $("#timerStart").textContent = "Avvia";
+  tTot = tSec = Number(b.dataset.min) * 60; $("#timerInput").value = b.dataset.min; drawTimer();
+});
+$("#timerImposta").onclick = () => {
+  const m = Math.max(1, Math.min(180, Number($("#timerInput").value) || 5));
+  tRun = false; clearInterval(tInt); $("#timerStart").textContent = "Avvia";
+  tTot = tSec = m * 60; drawTimer();
+};
+$("#timerStart").onclick = () => {
+  if (tRun) {
+    tRun = false; clearInterval(tInt); $("#timerStart").textContent = "Riprendi";
+  } else {
+    if (tSec <= 0) tSec = tTot;
+    tRun = true; $("#timerStart").textContent = "Pausa";
+    tInt = setInterval(() => {
+      tSec--; drawTimer();
+      if (tSec <= 0) {
+        tRun = false; clearInterval(tInt); $("#timerStart").textContent = "Avvia";
+        lanciaAvviso("Timer scaduto!");
+      }
+    }, 1000);
+  }
+};
+$("#timerReset").onclick = () => {
+  tRun = false; clearInterval(tInt); tSec = tTot; $("#timerStart").textContent = "Avvia"; drawTimer();
+};
+
+// SVEGLIA
+let ultimoAllarme = "";
+$("#alarmTime").onchange = e => { conf.alarmTime = e.target.value; applica(); };
+$("#alarmToggle").onclick = () => { conf.alarmOn = !conf.alarmOn; applica(); if (conf.alarmOn) beep(660, .12); };
+
+// CRONOMETRO
+let cronoRun = false, cronoStartT = 0, cronoAcc = 0, cronoRaf;
+function fmtCrono(ms) {
+  const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), c = Math.floor((ms % 1000) / 10);
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(c).padStart(2,"0")}`;
+}
+function tickCrono() {
+  if (!cronoRun) return;
+  $("#cronoTime").textContent = fmtCrono(cronoAcc + (performance.now() - cronoStartT));
+  cronoRaf = requestAnimationFrame(tickCrono);
+}
+$("#cronoStart").onclick = () => {
+  if (cronoRun) {
+    cronoAcc += performance.now() - cronoStartT; cronoRun = false;
+    cancelAnimationFrame(cronoRaf); $("#cronoStart").textContent = "Riprendi";
+  } else {
+    cronoStartT = performance.now(); cronoRun = true;
+    $("#cronoStart").textContent = "Pausa"; tickCrono();
+  }
+};
+$("#cronoReset").onclick = () => {
+  cronoRun = false; cronoAcc = 0; cancelAnimationFrame(cronoRaf);
+  $("#cronoTime").textContent = "00:00.00"; $("#cronoStart").textContent = "Avvia";
+};
+
 const vai = y => scrollTo({top:y, behavior:calmo.matches ? "auto" : "smooth"});
+$("#btnStrumenti").onclick = () => vai($("#strumenti").offsetTop - 20);
 $("#giu").onclick = () => vai($(".gallery").offsetTop);
 $("#su").onclick = $("#inCima").onclick = () => vai(0);
 addEventListener("scroll", () => $("#inCima").hidden = scrollY < innerHeight, {passive:true});
@@ -369,7 +695,11 @@ menu.onclick = e => {
   if (g) { conf[g] = v; applica(); }
   else if (e.target === menu && e.offsetX < 0) menu.close();
 };
-menu.oninput = e => { conf[e.target.dataset.k] = e.target.value; applica(); };
+menu.oninput = e => { if (e.target.dataset.k) { conf[e.target.dataset.k] = e.target.value; applica(); } };
+$("#optData").onchange = e => { conf.data = e.target.checked; applica(); };
+$("#optTick").onchange = e => { conf.tick = e.target.checked; applica(); };
+$("#optFrase").oninput = e => { conf.frase = e.target.value || "Orologges!"; applica(); };
+
 $("#apri").onclick = () => menu.showModal();
 $("#chiudi").onclick = () => menu.close();
 $("#tema").onclick = () => { conf.lancetta = ""; applica(); };
@@ -382,9 +712,7 @@ $("#reset").onclick = () => {
 // SCHERMO INTERO
 let blocco;
 $("#schermo").onclick = async () => {
-  menu.close();
-  scrollTo({top:0, behavior:"instant"});
-  document.body.classList.add("solo");
+  menu.close(); scrollTo({top:0, behavior:"instant"}); document.body.classList.add("solo");
   try { await document.documentElement.requestFullscreen(); } catch (e) {}
   try { blocco = await navigator.wakeLock.request("screen"); } catch (e) {}
 };
@@ -412,7 +740,7 @@ $("#condividi").onclick = async e => {
 };
 $("#anno").textContent = new Date().getFullYear();
 
-// MOVIMENTO E LANCETTE
+// MOVIMENTO, LANCETTE E CHECK SVEGLIA
 let mx = 0, my = 0, x = 0, y = 0, sy = scrollY;
 addEventListener("pointermove", e => {
   if (e.pointerType !== "mouse") return;
@@ -420,22 +748,35 @@ addEventListener("pointermove", e => {
 });
 let minuto = Math.floor(Date.now()/60000);
 setInterval(() => {
-  const m = Math.floor(Date.now()/60000);
-  if (m !== minuto) { minuto = m; if (new Date().getSeconds() < 3) festa(); }
+  const n = new Date(), m = Math.floor(Date.now()/60000);
+  if (m !== minuto) {
+    minuto = m; aggiornaDatario();
+    const hhmm = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`;
+    if (conf.alarmOn && hhmm === conf.alarmTime && ultimoAllarme !== hhmm) {
+      ultimoAllarme = hhmm;
+      lanciaAvviso(`Sveglia delle ${hhmm}!`);
+    } else if (n.getSeconds() < 3) {
+      festa();
+    }
+  }
 }, 250);
 
 (function tic() {
-  const n = new Date();
-  const s = n.getSeconds()+(conf.moto === "scatti" || calmo.matches ? 0 : n.getMilliseconds()/1000);
-  const m = n.getMinutes()+n.getSeconds()/60, h = n.getHours()%12+m/60;
+  const n = new Date(), sec = n.getSeconds();
+  if (sec !== lastSec) {
+    lastSec = sec; suonaTick();
+    $("#manca").textContent = (60 - sec) + "s";
+  }
+  const s = sec + (conf.moto === "scatti" || calmo.matches ? 0 : n.getMilliseconds()/1000);
+  const m = n.getMinutes()+sec/60, h = n.getHours()%12+m/60;
   for (const [id,g] of [["#h",h*30],["#m",m*6],["#s",s*6]]) $(id).setAttribute("transform",`rotate(${g} 100 100)`);
   if (!calmo.matches) {
     x += (mx-x)*.06; y += (my-y)*.06; sy += (scrollY-sy)*.09;
     $(".tilt").style.transform = `rotateY(${x*28}deg) rotateX(${-y*28}deg)`;
     $(".vetro").style.setProperty("--gx", 40+x*90+"%");
     $(".vetro").style.setProperty("--gy", 30+y*90+"%");
-    wrap.style.translate = `0 ${document.body.classList.contains("solo") ? 0 : sy*.18}px`;
-    $("h1").style.translate = `0 ${sy*-.12}px`;
+    wrap.style.translate = `0 ${document.body.classList.contains("solo") ? 0 : sy*.14}px`;
+    $("h1").style.translate = `0 ${sy*-.1}px`;
     tutti(".nastro span").forEach((e,i) => e.style.translate = `${i ? sy*.5-innerWidth*.6 : -sy*.5}px 0`);
     tutti(".foto").forEach((e,i) => {
       const prima = parseFloat(e.style.translate.split(" ")[1]) || 0, r = e.getBoundingClientRect();
